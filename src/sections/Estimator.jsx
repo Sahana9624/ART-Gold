@@ -40,7 +40,6 @@ export default function Estimator() {
     ['Weight', Number(weight) > 0 ? t('{weight} g', { weight }) : t('{weight} g (sample)', { weight: 10 })],
     ['Purity', weight ? purity : t('{purity} (sample)', { purity })],
     ['Reference rate', perGram ? t('{price}/g', { price: `₹ ${rupees.format(perGram)}` }) : 'From rate API'],
-    ['Last updated', rate?.updatedAt ?? 'From rate API'],
   ];
 
   return (
