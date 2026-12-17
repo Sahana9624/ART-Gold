@@ -1,0 +1,16 @@
+.dialog { max-height: calc(100% - 32px); padding: 0; border: 0; overscroll-behavior: contain; background: #fff; color: var(--ink); animation: slide-up .3s linear; }
+/* Dims the page. showModal() makes everything behind it unclickable and unfocusable; useScrollLock() stops it scrolling. */
+.dialog::backdrop { background: rgb(10 20 40 / 65%); animation: dim .3s linear; }
+.content { position: relative; }
+.close { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; transition: background .3s linear; }
+.close img { transition: rotate .3s linear; }
+.close:hover { background: #f9f9f9; }
+.close:hover img { rotate: 90deg; }
+/* The design slides popups in from below the screen */
+/* Closing: back down the way it came while the page brightens again */
+.closing { animation: slide-down .32s cubic-bezier(.5, 0, .75, .4) forwards; }
+.closing::backdrop { animation: undim .32s ease-in-out forwards; }
+@keyframes slide-down { to { translate: 0 100vh; } }
+@keyframes undim { to { opacity: 0; } }
+@keyframes slide-up { from { translate: 0 100vh; } }
+@keyframes dim { from { opacity: 0; } }

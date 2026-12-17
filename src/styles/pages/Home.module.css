@@ -1,0 +1,4 @@
+/* On phones the design leaves a 27px white gap between all sections */
+@media (max-width: 767px) {
+  .page { display: flex; flex-direction: column; gap: 27px; }
+}

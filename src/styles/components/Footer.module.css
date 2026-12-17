@@ -1,0 +1,51 @@
+/* The space above the box and its title size differ per page in the design */
+.closing { padding-top: 112px; }
+.closing[data-page='/about'] { padding-top: 102px; }
+.closing[data-page='/contact'] { padding-top: 76px; }
+.cta { position: relative; z-index: 2; width: calc(100% - 2 * var(--side)); margin: 0 auto -31px; padding: 52px 24px; border-radius: 46px; text-align: center; overflow: hidden; background: linear-gradient(270deg, #f1dc9c, var(--gold-500)); }
+.cta::after { content: ''; position: absolute; inset: 0; background: url('/assets/lotus-pattern.svg') center top / 910px no-repeat; opacity: .5; pointer-events: none; }
+.cta > * { position: relative; z-index: 1; }
+.cta :global(.eyebrow) { color: #fff; font: 800 16px/20.8px var(--sans); letter-spacing: 2.24px; margin-bottom: 14px; }
+.cta h2 { font: 600 clamp(40px, 3.75vw, 54px)/1 var(--serif); }
+.closing[data-page='/about'] h2 { font: 700 40px/54px var(--serif); }
+.closing[data-page='/contact'] h2 { font: 700 36px/54px var(--serif); }
+.ctaText { max-width: 551px; margin: 16px auto 32px; font-size: 17px; line-height: 27.2px; }
+.closing[data-page='/'] .ctaText { max-width: 510px; }
+.ctaActions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
+
+.footer { background: var(--navy); color: rgb(250 248 243 / 78%); padding: 64px var(--side) 156px; }
+.footer :global(.brand) { gap: 12px; color: var(--ivory); justify-content: center; }
+.footer :global(.brand) strong { color: var(--gold); }
+.about { display: flex; flex-direction: column; align-items: center; gap: 17px; text-align: center; font-size: 15px; line-height: 24px; }
+.about > p { max-width: 466px; }
+.socials { display: flex; gap: 10px; }
+.socials a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--gold); border-radius: 50%; }
+.columns { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px clamp(40px, 7.7vw, 111px); margin-top: 47px; }
+.columns > div { width: 236px; }
+.columns > div:first-child { width: 200px; }
+.footer :global(.eyebrow) { color: var(--gold); font-family: var(--sans); margin-bottom: 12px; }
+.footer li { display: flex; align-items: center; min-height: 40px; font-size: 15px; line-height: 24px; }
+.footer li a:hover { color: var(--gold); }
+.bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 40px; padding-top: 22px; border-top: 1px solid rgb(250 248 243 / 12%); font-size: 13.5px; line-height: 21.6px; }
+.legal { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+
+@media (max-width: 767px) {
+  .closing, .closing[data-page] { padding-top: 40px; }
+  .closing[data-page='/'] { padding-top: 27px; }
+  .cta { margin-bottom: -54px; padding: 24px 20px; }
+  .cta h2, .closing[data-page] h2 { font: 700 36px/1.2 var(--sans); }
+  .ctaText { max-width: 310px; }
+  .ctaActions { flex-direction: column; align-items: stretch; gap: 16px; }
+  /* extra bottom space keeps the last links clear of the sticky bar */
+  .footer { padding: 110px var(--side) 204px; }
+  .footer :global(.brand), .about { justify-content: flex-start; align-items: flex-start; text-align: left; }
+  .footer :global(.brand) { align-items: center; }
+  .about { gap: 0; }
+  .about > p { max-width: 300px; margin: 16px 0 20px; }
+  .columns { flex-direction: column; justify-content: flex-start; gap: 24px; margin-top: 24px; }
+  .bottom { flex-direction: column; gap: 16px; }
+  .legal { gap: 16px; }
+}
+
+/* Tamil only */
+html:lang(ta) .closing .ctaText { max-width: 620px; }

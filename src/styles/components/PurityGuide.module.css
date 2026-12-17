@@ -1,0 +1,10 @@
+.purity { --head-gap: 12px; padding: 28px var(--side); text-align: center; }
+.purity :global(.lead) { font-weight: 400; color: var(--muted); }
+.purity table { table-layout: fixed; width: 100%; max-width: 640px; margin: 40px auto 28px; border: 1px solid var(--line); border-radius: 14px; border-spacing: 0; overflow: hidden; text-align: left; box-shadow: var(--shadow); }
+.purity th, .purity td { padding: 14px 0 14px 8px; font-size: 15.5px; font-weight: 600; line-height: 24px; }
+.purity :is(th, td):first-child { padding-left: 12px; }
+.purity thead th { background: var(--navy); color: var(--gold); font-size: 11px; font-weight: 800; line-height: 20px; letter-spacing: .22px; text-transform: uppercase; vertical-align: middle; }
+.purity thead th:last-child { padding-right: 12px; }
+.purity tbody th { font: 600 var(--karat-size, 18px)/24px var(--serif); color: var(--gold-deep); }
+.purity tbody tr:nth-child(even) { background: var(--ivory); }
+.note { font-size: 15px; font-weight: 600; line-height: 24px; color: var(--muted); }

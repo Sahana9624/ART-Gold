@@ -1,0 +1,14 @@
+.modal { width: min(1013px, 100% - 2 * var(--side)); border-radius: 32px; }
+.body { display: grid; grid-template-columns: 468fr 545fr; }
+.photo { display: flex; align-items: flex-end; padding: 22px 13px 22px 39px; background: linear-gradient(182deg, transparent 34%, var(--gold-500) 98%), url('/assets/visit-photo.webp') 30% center / cover; color: rgb(250 248 243 / 82%); font: 400 20px/27.2px var(--alt); }
+.photo h2 { margin-bottom: 4px; font: 700 32px/53.8px var(--alt); color: rgb(255 255 255 / 78%); }
+.form { padding: 47px clamp(24px, 6.7vw, 68px); }
+.close { top: 23px; right: 28px; }
+
+@media (max-width: 767px) {
+  .body { grid-template-columns: 1fr; }
+  .photo { display: none; }
+  .modal { width: min(460px, 100% - 2 * var(--side)); border-radius: 22px; background: var(--ivory); }
+  .form { padding: 36px 20px 24px; }
+  .close { top: 10px; right: 10px; }
+}

@@ -1,0 +1,8 @@
+/* Only shown on phones */
+@media (max-width: 767px) {
+  .card { display: flex; flex-direction: column; gap: 24px; margin: 0 var(--side); padding: 31px 18px; border: 6px solid transparent; border-radius: 32px; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, var(--gold-500), var(--gold)) border-box; }
+  .card :global(.tile) { width: 46px; height: 46px; }
+  .card h3 { margin: 12px 0; font-size: 19px; font-weight: 800; line-height: 26px; }
+  .card p { max-width: 302px; margin-bottom: 12px; font-size: 15px; font-weight: 500; line-height: 24px; color: var(--muted); }
+  .card a { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 15px; line-height: 24px; color: var(--gold-deep); }
+}

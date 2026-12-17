@@ -1,0 +1,25 @@
+.faq { display: grid; grid-template-columns: 550fr 590fr; gap: clamp(40px, 7vw, 100px); align-items: start; padding: 112px var(--side) 0; }
+.faq :global(.eyebrow) { font-family: var(--sans); }
+.faq h2 { margin: 14px 0 16px; font: 600 44px/53.8px var(--serif); letter-spacing: -.22px; }
+.lead { font-size: 17px; line-height: 27.2px; color: var(--muted); }
+.list { display: flex; flex-direction: column; gap: 10px; }
+.item { border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.item button { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 60px; padding: 17px 20px; text-align: left; font-weight: 700; font-size: 16.5px; line-height: 1.4; }
+.item :global(.icon) { transition: rotate .2s; }
+.open :global(.icon) { rotate: 45deg; }
+.item > p { max-width: 588px; padding: 0 20px 18px; line-height: 25.6px; color: var(--ink-2); }
+
+/* Two-column layout only: the heading stays below the site header while the questions scroll past */
+@media (min-width: 1101px) {
+  .faq > header { position: sticky; top: 138px; }
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .faq { grid-template-columns: 1fr; gap: 32px; }
+}
+
+@media (max-width: 767px) {
+  /* -27px cancels the page gap: the design joins Stores and FAQ */
+  .faq { grid-template-columns: 1fr; gap: 24px; margin-top: -27px; padding: 56px var(--side); background: linear-gradient(#faf8f3, #fff); }
+  .faq h2 { font: 600 36px/1.2 var(--sans); letter-spacing: -.18px; }
+}

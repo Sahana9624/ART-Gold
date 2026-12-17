@@ -1,0 +1,39 @@
+.bring { --head-gap: 20px; display: flex; flex-direction: column; gap: 77px; padding: 0 var(--side) 80px; }
+.bring :global(.section-head) h2 { font-weight: 500; color: var(--gold-900); }
+.circle { position: absolute; left: 286px; top: 5px; width: 385px; height: 385px; }
+.ellipse { position: absolute; left: 28px; top: 56px; width: 329px; }
+.person { position: relative; width: 385px; transform: scaleX(-1); }
+.card { position: absolute; display: flex; align-items: center; gap: 14px; width: 295px; height: 110px; padding: 16px; }
+.card h3 { font: 500 16px/24px var(--alt); margin-bottom: 8px; }
+.card p { font: 400 14.5px/22px var(--alt); color: var(--muted); }
+
+/* Figma timeline: the photo fades in, the cards fly out from behind it one by one with their icons spinning in,
+   then each card takes a turn to pulse. The gold disc keeps turning and the advisor "breathes". */
+@media (min-width: 768px) {
+  .card { --in: calc(.6s + var(--order) * .12s); animation: fade .35s ease-out var(--in) both, fly .8s cubic-bezier(.45, 1.45, .8, 1) var(--in) both, pulse 3.9s calc(2.6s + var(--order) * .45s) infinite; }
+  .card :global(.tile) { animation: spin-in .6s cubic-bezier(.45, 1.45, .8, 1) calc(var(--in) + .4s) both; }
+  .ellipse { animation: fade .5s ease-out .1s both, turn 24s linear infinite; }
+  .person { animation: fade .6s ease-out both, grow 1.2s ease-out both, breathe 5s ease-in-out 1.2s infinite; }
+}
+@keyframes fade { from { opacity: 0; } }
+@keyframes fly { from { translate: var(--from); scale: .5; } }
+@keyframes spin-in { from { rotate: -180deg; scale: 0; } }
+@keyframes turn { to { rotate: 360deg; } }
+@keyframes grow { from { scale: .9; } }
+@keyframes breathe { 50% { scale: 1.04; } }
+@keyframes pulse {
+  0% { scale: 1; animation-timing-function: ease-out; }
+  4.62% { scale: 1.06; animation-timing-function: ease-in-out; }
+  11.54%, 100% { scale: 1; }
+}
+
+@media (max-width: 767px) {
+  .bring { gap: 24px; padding: 38px var(--side); }
+  .bring :global(.section-head) { align-items: flex-start; text-align: left; }
+  .bring :global(.section-head) h2 { font-weight: 700; letter-spacing: 0; color: var(--ink); }
+  .list { display: flex; flex-direction: column; gap: 16px; }
+  .list li { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px; }
+  .list :global(.tile) { width: 38.6px; height: 38.6px; }
+  .list h3 { font-size: 16px; line-height: 24px; }
+  .list p { font-size: 14.5px; line-height: 22px; color: var(--muted); }
+}

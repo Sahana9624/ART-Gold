@@ -1,0 +1,36 @@
+.estimator { --head-gap: 12px; position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; margin-top: 80px; padding: 51px var(--side) 62px; }
+/* Large faint emblem; it scales with the screen and stops growing at the 1440px design size */
+.estimator::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: min(815px, 56.6vw); background: url('/assets/emblem.webp') center top max(-458px, -31.8vw) / min(1440px, 100%) no-repeat; opacity: .07; }
+.person { position: relative; left: -13px; width: 522px; margin: -38px 0 -146px; }
+.grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: min(926px, 100%); align-items: stretch; }
+.form, .result { display: flex; flex-direction: column; gap: 20px; padding: 24px; min-height: 484px; }
+.form fieldset legend { font-family: var(--alt); }
+.reference { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 14px; background: var(--ivory-2); }
+.reference :global(.eyebrow) { font-size: 12px; line-height: 19px; color: var(--muted); letter-spacing: 1.44px; }
+.row { display: flex; justify-content: space-between; gap: 12px; font: 400 14px/22px var(--alt); color: var(--muted); }
+.row strong { font-weight: 500; color: var(--ink); text-align: right; }
+.result { gap: 12px; border-radius: 22px; background: var(--navy); color: var(--ivory); box-shadow: 0 24px 60px rgb(10 20 40 / 18%); }
+.result :global(.eyebrow) { color: var(--gold); }
+.value { font: 500 36px/44px var(--alt); }
+.result .row { padding-top: 10px; border-top: 1px solid rgb(216 189 120 / 22%); color: rgb(250 248 243 / 70%); }
+.result .row strong { color: var(--ivory); font-weight: 700; }
+.result :global(.btn) { margin-top: 18px; }
+.disclaimer { display: flex; gap: 12px; align-items: flex-start; font: 400 10px/21.6px var(--alt); color: #fff; }
+.error { display: flex; align-items: center; gap: 12px; width: min(926px, 100%); margin-top: 20px; padding: 14px 18px; border: 1px solid #b42318; border-radius: 14px; background: #fef3f2; font: 500 14.5px/22px var(--alt); }
+.error :global(.eyebrow) { font-size: 12px; line-height: 18px; letter-spacing: 1.44px; color: #b42318; margin-bottom: 8px; }
+
+@media (max-width: 767px) {
+  .estimator { margin-top: 0; padding: 51px var(--side) 10px; background: linear-gradient(#fff2ce, #fff); }
+  .estimator::before { inset: 0; height: auto; background: url('/assets/lotus-pattern.svg') center top / 960px no-repeat; opacity: .08; }
+  .person { left: -4.6%; width: 117%; max-width: 480px; margin: -24px 0 -30%; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .form, .result { min-height: 0; padding: 24px 20px; }
+  .form fieldset legend, .row { font-family: var(--sans); }
+  .row strong { font-weight: 700; }
+  .disclaimer { font-family: var(--sans); }
+  .error { font: 600 14.5px/22px var(--sans); }
+  .error :global(.eyebrow) { margin-bottom: 0; }
+}
+
+/* Tamil only */
+html:lang(ta) .disclaimer { font-size: 12px; line-height: 20px; } /* 10px Tamil is too small for legal text */

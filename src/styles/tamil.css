@@ -1,0 +1,19 @@
+/* Everything here applies only while the site is in Tamil (<html lang="ta">); English is not affected.
+   The design's fonts have no Tamil letters, so Tamil comes from Noto and everything else (numbers, "ART Gold", ₹)
+   stays in the design's fonts. size-adjust brings the larger, wider Tamil letters down to the design's sizes. */
+@font-face { font-family: 'Tamil Sans'; src: url('/fonts/noto-sans-tamil.woff2') format('woff2'); font-weight: 400 800; font-display: swap; size-adjust: 88%; unicode-range: U+0B82-0BFA, U+0964-0965, U+200C-200D; }
+@font-face { font-family: 'Tamil Serif'; src: url('/fonts/noto-serif-tamil.woff2') format('woff2'); font-weight: 500 700; font-display: swap; size-adjust: 76%; unicode-range: U+0B82-0BFA, U+0964-0965, U+200C-200D; }
+
+html:lang(ta) {
+  --serif: 'Cormorant Garamond', 'Tamil Serif', Georgia, serif;
+  --sans: 'Manrope', 'Tamil Sans', system-ui, sans-serif;
+  --alt: 'Outfit', 'Manrope', 'Tamil Sans', sans-serif;
+}
+/* Spaced-out letters break Tamil syllables apart, and long words need permission to wrap */
+html:lang(ta) body :not(.brand, .brand *) { letter-spacing: 0 !important; }
+html:lang(ta) body { overflow-wrap: break-word; }
+/* Very small phones: let long Tamil words and button labels wrap instead of pushing the page wider */
+@media (max-width: 345px) {
+  html:lang(ta) .btn { white-space: normal; }
+  html:lang(ta) body { overflow-wrap: anywhere; }
+}

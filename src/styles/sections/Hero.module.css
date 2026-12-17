@@ -1,0 +1,77 @@
+/* Desktop hero, drawn on the 1440x820 design canvas */
+.hero { background: var(--navy); border-radius: 0 0 72px 72px; overflow: hidden; color: var(--ivory); }
+.emblem { position: absolute; right: -162px; top: 122px; width: 575px; height: 575px; opacity: .14; }
+/* Both layers draw the emblem at the same 575px size: the ring shows only the outer ornament and spins, the core shows only the centre and stays still.
+   In emblem.webp (512x915) the emblem's centre is at 258,420.5, not the file's centre, so the image is shifted to put that point at the centre of each layer. */
+.ring, .core { position: absolute; border-radius: 50%; background: url('/assets/emblem.webp') calc(50% - 2.25px) calc(50% + 41.55px) / 575px auto no-repeat; }
+.ring { inset: 0; -webkit-mask: url('/assets/emblem-mask.svg') center / 100% 100%; mask: url('/assets/emblem-mask.svg') center / 100% 100%; animation: spin 24s linear infinite; }
+.core { inset: 137.5px; }
+.copy { position: absolute; left: min(72px, 720px - 45vw); top: 185px; width: 478px; z-index: 2; }
+.copy :global(.eyebrow) { font-family: var(--sans); color: var(--gold); margin-bottom: 20px; }
+.copy h1 { font: 600 64px/57px var(--serif); }
+.copy h1 em { font-style: normal; font-weight: 700; background: linear-gradient(90deg, var(--gold) 23%, #d3a122 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.copy > p:not(:global(.eyebrow)) { margin-top: 24px; font: 400 20px/24px var(--alt); }
+.actions { display: flex; gap: 14px; margin-top: 32px; }
+.arc { position: absolute; left: 741px; top: 193px; width: 610px; max-width: none; }
+.arc path { stroke-dasharray: 1; animation: draw 1.4s ease-in-out .2s both; }
+.ellipse { position: absolute; left: 818px; top: 344px; width: 440px; }
+.person { position: absolute; left: 781px; top: 269px; width: 515px; transform: scaleX(-1); animation: fade .8s ease-out both, grow 1.2s ease-out both, breathe 5s ease-in-out 1.2s infinite; }
+.chip { position: absolute; width: 222px; display: flex; flex-direction: column; gap: 8px; padding: 17px 21px; border-radius: 20px; background: linear-gradient(90deg, rgb(255 255 255 / 34%), rgb(153 153 153 / 0%)); font: 600 16px/22.4px var(--alt); animation: fade .3s ease-out var(--in) both, pop .55s cubic-bezier(.45, 1.45, .8, 1) var(--in) both, pulse 3s var(--pulse) infinite; }
+/* Gradient border that fades from gold to near-black, drawn as a masked 1px frame so the see-through background stays clean. */
+.chip::before { content: ''; position: absolute; inset: 0; padding: 1px; border-radius: inherit; background: linear-gradient(90deg, #f1dc9c, #1a1a1a); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
+/* Timings from the Figma timeline: the cards pop in one after another, then take turns to pulse every 3 seconds */
+.chipA { --in: .5s; --pulse: 2.4s; }
+.chipB { --in: .85s; --pulse: 3s; }
+.chipC { --in: 1.2s; --pulse: 3.6s; }
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes grow { from { scale: .9; } }
+@keyframes breathe { 50% { scale: 1.04; } }
+@keyframes pop { from { scale: .6; } }
+@keyframes pulse {
+  0% { scale: 1; animation-timing-function: ease-out; }
+  7.33% { scale: 1.06; animation-timing-function: ease-in-out; }
+  20%, 100% { scale: 1; }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Gold bar of three promises under the hero (also used on About) */
+.band { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; width: calc(100% - 2 * var(--side)); margin: max(-98px, -6.8vw) auto 0; padding: 26px 0; border-radius: 46px; background: linear-gradient(270deg, #c5951c, var(--gold-500)); color: var(--ivory); }
+/* 239px is the design text width, which fixes where the lines break */
+.band > div { width: min(239px, 100% - 24px); padding: 16px 0; }
+.band h3 { font: 600 24px/29px var(--alt); margin: 12px 0 8px; }
+.band p { font: 400 14px/18px var(--alt); }
+
+/* Tablets: the hero is scaled down to fit, so the text block is enlarged to stay readable */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .copy { transform: scale(1.3); transform-origin: 0 0; }
+}
+
+/* Phone hero, from the 390px frame */
+@media (max-width: 767px) {
+  .mobile { padding: 56px var(--side); background: radial-gradient(320px at 80px 680px, rgb(216 189 120 / 8%), transparent) var(--navy); color: var(--ivory); }
+  .mobile :global(.eyebrow) { color: var(--gold); }
+  .mobile h1 { margin-top: 32px; font: 600 36px/1.2 var(--sans); }
+  .mobileText { max-width: 345px; margin: 22px 0 32px; font-size: 18px; line-height: 1.3; }
+  .mobile > :global(.btn + .btn) { margin-top: 16px; }
+  .mobileLink { display: flex; align-items: center; gap: 8px; width: fit-content; margin-top: 32px; color: var(--gold); font-weight: 700; font-size: 15px; line-height: 24px; text-decoration: underline; }
+  .trust { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; font-size: 14px; line-height: 22.4px; }
+  .trust li { display: flex; align-items: center; gap: 8px; }
+  .callback { --error: #ffb4ab; display: flex; flex-direction: column; gap: 24px; margin-top: 24px; padding: 24px 20px; border: 1.25px solid var(--gold); border-radius: 20px; background: linear-gradient(158deg, #1a294a, var(--navy) 77%); }
+  .callback h2 { font: 600 18px/1.3 var(--serif); }
+  .callback h2 + p { margin-top: -12px; font-size: 12.9px; line-height: 20.6px; }
+  .callback :global(.field) { gap: 6.6px; }
+  .callback :global(.field) label { font-size: 12.5px; line-height: 17px; }
+  .callback :global(.field-box) { border-width: 1.25px; border-radius: 10px; }
+  /* typed text stays 16px so iPhones do not zoom in; only the hint is smaller */
+  .callback :global(.field-box) input { padding: 10.5px 11.6px; }
+  .callback :global(.field-warning)::before { color: var(--navy); }
+  .callback ::placeholder { font-size: 13.3px; }
+  .callback :global(.field-helper) { font-size: 11.2px; line-height: 15px; color: var(--ivory); }
+  .callback :global(.btn) { gap: 8px; padding: 12.5px 23px; border-radius: 12px; background: linear-gradient(90deg, #ebcc80, #c79e4d 50%, #e5c270); font-size: 13.3px; }
+  .callback :global(.btn) img { width: 16.6px; height: 16.6px; }
+}
+
+/* Tamil only */
+html:lang(ta) .copy h1 { font-size: 54px; line-height: 56px; }
+html:lang(ta) .band h3 { font-size: 21px; }

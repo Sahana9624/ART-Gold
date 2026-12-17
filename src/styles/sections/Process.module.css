@@ -1,0 +1,85 @@
+.process { --head-gap: 24px; display: flex; flex-direction: column; padding: 80px var(--side); }
+.process :global(.eyebrow) { font-size: 14px; letter-spacing: 1.96px; }
+.process :global(.section-head) h2 { color: var(--gold-900); }
+.process :global(.lead) { font: 600 17px/27.2px var(--sans); color: var(--ink-2); }
+/* --card is the card height. Everything inside is a share of it (the shares come from the 399px design card),
+   so the card shrinks as a whole. Text widths are in em to keep the design's line breaks at every size. */
+.process ol { --card: 399px; display: flex; flex-direction: column; gap: 52px; width: min(1030px, 100%); margin: 52px auto 0; }
+.process li { display: grid; grid-template-columns: calc(var(--card) * .546) 1fr; gap: clamp(32px, 11vw, 119px); align-items: start; height: var(--card); padding: calc(var(--card) * .243) clamp(24px, 9vw, 132px) 0; overflow: hidden; border: 1px solid #f3cf88; border-radius: 32px; background: radial-gradient(100% 125% at 0% 50%, #fff8e5, #fff); }
+.phone img { width: 100%; }
+.number { display: inline-block; padding: calc(var(--card) * .02) 12px; border: 1px solid #ffefbd; border-radius: 12px; background: #fff; font: 600 calc(var(--card) * .0802)/1.68 var(--sans); letter-spacing: -.005em; color: var(--gold-900); }
+.process h3 { margin: calc(var(--card) * .025) 0 calc(var(--card) * .03); font: 600 calc(var(--card) * .0702)/1.92 var(--sans); letter-spacing: -.005em; color: var(--gold-900); }
+.process li p { max-width: 21.12em; font-size: clamp(14px, var(--card) * .0451, 18px); font-weight: 600; line-height: 1.511; color: var(--ink-2); }
+.process li:last-child p { max-width: 23.73em; }
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .process li { gap: 5vw; padding-inline: 5vw; } /* leaves the text enough width on tablets */
+}
+
+/* Pinned stack: heading and cards stop together and each card slides over the previous one.
+   --free   space between the site header and the bottom bar
+   --head   height of the heading, --gap the space under it, --peek how much of each covered card stays visible
+   --card   whatever is left, up to the design's 399px
+   --start  centres the whole group when there is room to spare */
+@media (min-width: 768px) and (min-height: 580px) {
+  .process {
+    --top: 98px;
+    --free: calc(100svh - var(--top) - 96px);
+    --edge: clamp(10px, 2.6svh, 28px);
+    --title: clamp(28px, 4.6svh, 40px);
+    --head-gap: clamp(6px, 2.4svh, 24px);
+    --lead-gap: clamp(6px, 1.7svh, 16px);
+    --head: calc(48px + var(--head-gap) + var(--title) * 1.345 + var(--lead-gap));
+  }
+  /* Extra scroll distance that keeps the last card pinned for a moment; the pinned card moves through it, so no gap shows */
+  .process ol::after { content: ''; height: 80px; margin-top: -52px; }
+  .process :global(.section-head) h2 { font-size: var(--title); }
+  .process :global(.lead) { margin-top: var(--lead-gap); }
+}
+@media (min-width: 768px) and (min-height: 580px), (max-width: 767px) and (min-height: 560px) {
+  .process {
+    --gap: clamp(12px, 8svh - 34px, 52px);
+    --peek: clamp(6px, 1.1svh, 14px);
+    --fit: clamp(230px, var(--free) - 2 * var(--edge) - var(--head) - var(--gap) - 3 * var(--peek), var(--max-card, 399px));
+    --group: calc(var(--head) + var(--gap) + 3 * var(--peek) + var(--fit));
+    --start: calc(var(--top) + max(var(--edge), (var(--free) - var(--group)) / 2));
+  }
+  /* The bottom margin reserves the cards' space, so the heading lets go at the same moment as the cards;
+     the list is pulled back up over it. */
+  .process :global(.section-head) { position: sticky; top: var(--start); height: var(--head); margin-bottom: calc(var(--gap) + 3 * var(--peek) + var(--fit)); }
+  .process ol { --card: var(--fit); margin-top: calc(-3 * var(--peek) - var(--fit)); }
+  .process li { position: sticky; top: calc(var(--start) + var(--head) + var(--gap) + var(--index) * var(--peek)); margin-bottom: calc((3 - var(--index)) * var(--peek)); }
+}
+
+@media (max-width: 767px) {
+  .process { padding: 0 var(--side); }
+  .process :global(.section-head) h2 { font-weight: 700; }
+  .process ol { gap: 24px; margin-top: 32px; }
+  .process li { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 16px; justify-items: center; align-items: start; padding: 20px; }
+  .process li > div:last-child { justify-self: stretch; }
+  /* the phone takes the height the text leaves free and fades out where it is cut */
+  .phone { width: min(218px, 100%); height: 100%; overflow: hidden; -webkit-mask: linear-gradient(#000 75%, transparent); mask: linear-gradient(#000 75%, transparent); }
+  .number { padding: 8px 12px; font-size: 28px; line-height: 31px; }
+  .process h3 { margin: 10px 0 12px; font-size: 18px; line-height: 1.3; }
+  .process li p, .process li:last-child p { max-width: none; font-size: 18px; line-height: 27.2px; }
+}
+/* Phones: a heading and a readable card only fit together on tall screens, so shorter ones pin the cards alone. */
+@media (max-width: 767px) and (min-height: 560px) {
+  .process { --top: 71px; --free: calc(100svh - var(--top) - 150px); --edge: 8px; --head: 0px; --max-card: 500px; }
+  .process { --gap: 0px; --peek: 6px; }
+  .process ol { margin-top: 32px; }
+  .process :global(.section-head) { position: static; height: auto; margin-bottom: 0; }
+}
+@media (max-width: 767px) and (min-height: 780px) {
+  .process { --head: 154px; --gap: 14px; --head-gap: 10px; }
+  .process :global(.section-head) { position: sticky; height: var(--head); margin-bottom: calc(var(--gap) + 3 * var(--peek) + var(--fit)); }
+  .process :global(.section-head) h2 { font-size: 28px; }
+  .process :global(.lead) { margin-top: 10px; font-size: 15px; line-height: 23px; }
+  .process ol { margin-top: calc(-3 * var(--peek) - var(--fit)); }
+}
+
+/* Tamil only */
+html:lang(ta) .process h3 { font-size: calc(var(--card) * .06); line-height: 2.24; }
+@media (max-width: 767px) {
+  html:lang(ta) .process h3 { font-size: 18px; line-height: 1.3; }
+}
