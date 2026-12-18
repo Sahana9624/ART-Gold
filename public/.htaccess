@@ -1,0 +1,30 @@
+# Hostinger (Apache / LiteSpeed) settings for the ART Gold website.
+# Vite copies this file into dist/, so it is uploaded together with the site.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # The site is one page (index.html) that draws /about, /contact and /home-visit itself.
+  # Any address that is not a real file or folder is answered with index.html, so refreshing
+  # or opening those links directly works instead of showing "404 Not Found".
+  RewriteRule ^index\.html$ - [L]
+  # A missing image, script or font must stay a real 404; answering it with the page instead
+  # can leave a blank screen after an update.
+  RewriteCond %{REQUEST_URI} !^/(assets|fonts)/
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-l
+  RewriteRule . /index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Always check for a newer index.html, so visitors get a new build as soon as it is uploaded.
+  <FilesMatch "^index\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Built scripts and styles have a unique name per build, so browsers may keep them for a year.
+  <If "%{REQUEST_URI} =~ m#^/assets/.+-[A-Za-z0-9_-]{8}\.(js|css)$#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>

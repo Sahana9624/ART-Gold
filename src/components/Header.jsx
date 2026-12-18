@@ -60,8 +60,8 @@ export default function Header() {
           <Link to="/" className="brand">
             <Emblem />
             <span>
-              <strong>{pathname === '/' ? 'ART GOLD EXCHANGE' : 'ART GOLD'}</strong>
-              <small>{pathname === '/' ? 'GOLD FOR CASH' : 'GOLD & JEWELLERY'}</small>
+              <strong>ART GOLD EXCHANGE</strong>
+              <small>GOLD FOR CASH</small>
             </span>
           </Link>
           <nav className={styles.nav}>

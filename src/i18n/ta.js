@@ -40,6 +40,8 @@ export default {
   'Gold Valuation': 'தங்க மதிப்பீடு',
   'Doorstep Collection': 'வீடு தேடி சேவை',
   'Sell Old Gold': 'பழைய தங்கம் விற்க',
+  'Doorstep Pickup': 'வீட்டிலேயே பெறுதல்',
+  'Value for Gold': 'நியாயமான மதிப்பு',
   'Explore How It Works': 'செயல்முறையை அறிய',
   'Doorstep Convenience': 'வீட்டிலேயே வசதி',
   'Gold Assessment': 'தங்கப் பரிசோதனை',

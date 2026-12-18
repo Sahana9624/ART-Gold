@@ -24,18 +24,19 @@ export default function Footer() {
         <p className="eyebrow"><T>Get started</T></p>
         <h2><T>Ready to turn your gold into money?</T></h2>
         <p className={styles.ctaText}><T>Request a home visit or message us on WhatsApp. We confirm every visit with you first.</T></p>
+        {/* No icon on the first button: the dark house icon disappeared on navy and pushed the text off centre */}
         <div className={styles.ctaActions}>
-          <Button variant="navy" icon="home-gold" onClick={requestVisit}><T>Request a Home Visit</T></Button>
+          <Button variant="navy" onClick={requestVisit}><T>Request a Home Visit</T></Button>
           <Button variant="dark-outline" icon="wa-dark" href={whatsappUrl()}><T>WhatsApp</T></Button>
         </div>
       </section>
       <footer className={styles.footer}>
         <div className={styles.about}>
           <div className="brand">
-            {isMobile ? <img src={asset('logo-emblem.svg')} width="48" height="48" alt="" /> : <Emblem size={40} />}
+            <Emblem size={isMobile ? 40 : 72} /> {/* same sizes as the header logo */}
             <span>
-              <strong>ART GOLD</strong>
-              <small>GOLD &amp; JEWELLERY</small>
+              <strong>ART GOLD EXCHANGE</strong>
+              <small>GOLD FOR CASH</small>
             </span>
           </div>
           <p><T>ART Gold &amp; Jewellery offers a convenient way to explore gold selling and doorstep collection services.</T></p>

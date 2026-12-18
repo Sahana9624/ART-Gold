@@ -12,10 +12,12 @@
 .ctaText { max-width: 551px; margin: 16px auto 32px; font-size: 17px; line-height: 27.2px; }
 .closing[data-page='/'] .ctaText { max-width: 510px; }
 .ctaActions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
+.ctaActions :global(.btn-navy) { min-width: 250px; } /* its original width from the design, now with the text centred */
 
 .footer { background: var(--navy); color: rgb(250 248 243 / 78%); padding: 64px var(--side) 156px; }
-.footer :global(.brand) { gap: 12px; color: var(--ivory); justify-content: center; }
+.footer :global(.brand) { color: var(--ivory); justify-content: center; }
 .footer :global(.brand) strong { color: var(--gold); }
+.footer :global(.brand) > span { text-align: left; } /* title and tagline start on the same line, as in the header */
 .about { display: flex; flex-direction: column; align-items: center; gap: 17px; text-align: center; font-size: 15px; line-height: 24px; }
 .about > p { max-width: 466px; }
 .socials { display: flex; gap: 10px; }
@@ -44,6 +46,14 @@
   .about > p { max-width: 300px; margin: 16px 0 20px; }
   .columns { flex-direction: column; justify-content: flex-start; gap: 24px; margin-top: 24px; }
   .bottom { flex-direction: column; gap: 16px; }
+  .footer :global(.brand) { gap: 12px; } /* same as the header logo on phones */
+  /* same title size and spacing as the phone header; shrinks only where it would not fit on one line */
+  .footer :global(.brand) strong { font-size: min(21px, 5.9vw); letter-spacing: 1.68px; }
+}
+/* Small phones: the header logo shrinks to 36px here, so the footer one does too */
+@media (max-width: 385px) {
+  .footer :global(.brand) { gap: 8px; }
+  .footer :global(.brand .emblem) { width: 36px !important; height: 36.5px !important; } /* overrides the size set on the element */
   .legal { gap: 16px; }
 }
 

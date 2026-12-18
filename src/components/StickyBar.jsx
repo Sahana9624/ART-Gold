@@ -16,8 +16,8 @@ export default function StickyBar() {
   return (
     <aside className={styles.bar} aria-label={t('Quick actions')}>
       <Link to="/contact">{tile('sticky-sell')}<T>Sell Old Gold</T></Link>
-      <button type="button" onClick={requestVisit}>{tile('sticky-home')}<T>Doorstep Collection</T></button>
-      <Link to="/#estimator">{tile('sticky-scale')}<T>Gold Valuation</T></Link>
+      <button type="button" onClick={requestVisit}>{tile('sticky-home')}<T>Doorstep Pickup</T></button>
+      <Link to="/#estimator">{tile('sticky-scale')}<T>Value for Gold</T></Link>
       <a className={styles.whatsapp} href={whatsappUrl()} target="_blank" rel="noreferrer">
         <Icon name="sticky-wa" size={24} />
         {PHONE}

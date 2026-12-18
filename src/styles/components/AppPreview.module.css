@@ -41,7 +41,8 @@
 .featuresCard { margin-top: 28px; padding: 21px 24px; border-radius: 21px; background: linear-gradient(90deg, var(--gold), #fff5de); color: var(--ink); }
 .featuresCard h3 { font: 700 24px/1 var(--serif); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-900); }
 .featuresCard p { margin: 7px 0 28px; font-size: 13.5px; line-height: 21.6px; }
-.featuresCard ul { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Two columns, each as wide as its widest chip, so both columns start on a straight line */
+.featuresCard ul { display: grid; grid-template-columns: repeat(2, max-content); justify-items: start; gap: 8px; }
 .featuresCard .chip { border-color: rgb(216 189 120 / 22%); color: rgb(250 248 243 / 90%); }
 .features .person { width: min(564px, 46%); aspect-ratio: 455 / 453; flex: none; }
 
@@ -58,5 +59,6 @@
   .copy h2, .copy h2 + p { max-width: 350px; }
   .featuresCard { margin-top: 16px; padding: 21px 20px; }
   .featuresCard h3 { font-size: 18px; line-height: 1.3; }
+  .featuresCard ul { grid-template-columns: max-content; } /* two chips side by side do not fit on a phone */
   .features .person { width: 100%; max-width: 480px; }
 }

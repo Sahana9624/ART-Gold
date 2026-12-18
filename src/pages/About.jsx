@@ -8,16 +8,17 @@ import { asset } from '../data.js';
 import { T, useT } from '../i18n/index.jsx';
 import styles from '../styles/pages/About.module.css';
 
+/* Same order, icons and titles as the sticky bar at the bottom of the screen; each text moved with its card. */
 const BAND = [
-  ['trust-scan', 'Doorstep Collection', 'Your gold is weighed right in front of you, so you can see the exact weight before any price is discussed.'],
-  ['about-info', 'Gold Valuation', 'The value is explained upfront, with the rate, purity and any deductions to show how your offer is worked out'],
-  ['trust-user', 'Sell Old Gold', "No pressure to sell. Take your time, ask anything you like, and walk out any time if the offer isn't right for you."],
+  ['sticky-sell-deep', 'Sell Old Gold', "No pressure to sell. Take your time, ask anything you like, and walk out any time if the offer isn't right for you."],
+  ['sticky-home-deep', 'Doorstep Pickup', 'Your gold is weighed right in front of you, so you can see the exact weight before any price is discussed.'],
+  ['sticky-scale-deep', 'Value for Gold', 'The value is explained upfront, with the rate, purity and any deductions to show how your offer is worked out'],
 ];
 
 const MOBILE_CARDS = [
-  ['trust-scan', 'Honest scale', 'Your gold is weighed in front of you before any price is discussed.'],
-  ['about-info', 'Clear rate', 'The rate, purity and any deductions are explained clearly upfront.'],
-  ['trust-user', 'Respect', 'No pressure to sell. Take your time and walk out any time.'],
+  ['sticky-sell-deep', 'Sell Old Gold', 'No pressure to sell. Take your time and walk out any time.'],
+  ['sticky-home-deep', 'Doorstep Pickup', 'Your gold is weighed in front of you before any price is discussed.'],
+  ['sticky-scale-deep', 'Value for Gold', 'The rate, purity and any deductions are explained clearly upfront.'],
 ];
 
 const STATS = [['11+', 'Years of trust'], ['3000+', 'Happy customers'], ['3000+', 'Happy customers'], ['3+', 'Branches']];
