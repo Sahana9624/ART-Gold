@@ -52,8 +52,7 @@
 }
 
 @media (max-width: 767px) {
-  .process { padding: 0 var(--side); }
-  .process :global(.section-head) h2 { font-weight: 700; }
+  .process { padding: 56px var(--side) 0; }
   .process ol { gap: 24px; margin-top: 32px; }
   .process li { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 16px; justify-items: center; align-items: start; padding: 20px; }
   .process li > div:last-child { justify-self: stretch; }
@@ -65,7 +64,7 @@
 }
 /* Phones: a heading and a readable card only fit together on tall screens, so shorter ones pin the cards alone. */
 @media (max-width: 767px) and (min-height: 560px) {
-  .process { --top: 71px; --free: calc(100svh - var(--top) - 150px); --edge: 8px; --head: 0px; --max-card: 500px; }
+  .process { --top: 73px; --free: calc(100svh - var(--top) - 150px); --edge: 20px; --head: 0px; --max-card: 500px; }
   .process { --gap: 0px; --peek: 6px; }
   .process ol { margin-top: 32px; }
   .process :global(.section-head) { position: static; height: auto; margin-bottom: 0; }
@@ -82,4 +81,8 @@
 html:lang(ta) .process h3 { font-size: calc(var(--card) * .06); line-height: 2.24; }
 @media (max-width: 767px) {
   html:lang(ta) .process h3 { font-size: 18px; line-height: 1.3; }
+}
+/* the Tamil heading runs a line longer on narrow phones */
+@media (max-width: 767px) and (min-height: 780px) {
+  html:lang(ta) .process { --head: 180px; }
 }

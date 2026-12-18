@@ -19,17 +19,13 @@
 .error { display: flex; align-items: center; gap: 12px; width: min(926px, 100%); margin-top: 20px; padding: 14px 18px; border: 1px solid #b42318; border-radius: 14px; background: #fef3f2; font: 500 14.5px/22px var(--alt); }
 .error :global(.eyebrow) { font-size: 12px; line-height: 18px; letter-spacing: 1.44px; color: #b42318; margin-bottom: 8px; }
 
+/* Phones: one column; the advisor keeps the design's proportions and overlap, scaled to the screen width */
 @media (max-width: 767px) {
-  .estimator { margin-top: 0; padding: 51px var(--side) 10px; background: linear-gradient(#fff2ce, #fff); }
-  .estimator::before { inset: 0; height: auto; background: url('/assets/lotus-pattern.svg') center top / 960px no-repeat; opacity: .08; }
-  .person { left: -4.6%; width: 117%; max-width: 480px; margin: -24px 0 -30%; }
+  .estimator { margin-top: 56px; padding: 40px var(--side) 48px; }
+  .person { left: max(-13px, -2.5vw); width: min(522px, 100vw); max-width: none; margin: max(-38px, -7.3vw) 0 max(-146px, -28vw); }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .form, .result { min-height: 0; padding: 24px 20px; }
-  .form fieldset legend, .row { font-family: var(--sans); }
-  .row strong { font-weight: 700; }
-  .disclaimer { font-family: var(--sans); }
-  .error { font: 600 14.5px/22px var(--sans); }
-  .error :global(.eyebrow) { margin-bottom: 0; }
+  .value { font-size: 32px; line-height: 40px; }
 }
 
 /* Tamil only */

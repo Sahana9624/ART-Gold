@@ -32,7 +32,7 @@ export function useT() {
   return (text, values) => translate(language, text, values);
 }
 
-/* For text on the page: <T>Contact Us</T>, or with a value <T phone={PHONE}>{'Call {phone}'}</T>.
+/* For text on the page: <T>Contact Us</T>, or with a value <T city={city}>{'Call {city}'}</T>.
    Anything that is not plain text passes through unchanged. */
 export function T({ children, ...values }) {
   const t = useT();

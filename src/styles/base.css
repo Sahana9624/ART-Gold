@@ -45,7 +45,9 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .section-head .lead { margin-top: 16px; font: 400 20px/27.2px var(--alt); color: #5e5e5e; max-width: 680px; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 28px; border: 0 solid transparent; border-radius: 999px; font: 700 16px/1.2 var(--sans); white-space: nowrap; text-align: center; transition: transform .15s, filter .15s; }
-.btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+@media (min-width: 768px) {
+  .btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+}
 .btn-sm { padding: 13px 22px; font-size: 15px; }
 .btn-block { width: 100%; }
 .btn-gold { background: var(--gold); color: var(--navy); filter: drop-shadow(0 6px 9px rgb(216 189 120 / 35%)); }
@@ -98,13 +100,16 @@ fieldset legend { margin-bottom: 20px; padding: 0; }
 .brand strong { font: 700 24px/25px var(--serif); letter-spacing: 1.92px; }
 .brand small { font-size: 11px; line-height: 11.5px; letter-spacing: 2.2px; }
 
-/* Shared mobile type, from the 390px frames */
+/* Phones: the same type as desktop, a step smaller */
 @media (max-width: 767px) {
   html { scroll-padding-top: 80px; }
-  .section-head h2 { font: 600 36px/1.2 var(--sans); letter-spacing: -.18px; }
-  .section-head h2 b { font-weight: inherit; color: inherit; }
-  .section-head .lead { font: 600 17px/27.2px var(--sans); color: var(--ink-2); }
-  .eyebrow { font-family: var(--sans); }
+  .section-head h2 { font-size: 32px; line-height: 1.2; }
+  .section-head .lead { font-size: 17px; line-height: 1.5; }
+  /* logo in the header and the footer: full size from 390px; narrower screens shrink it to the room left beside the menu button
+     (90vw minus the 44px emblem, the gaps and the 46px button) */
+  .brand { min-width: 0; }
+  .brand strong { font-size: clamp(14px, 7.44vw - 9.3px, 20px); line-height: 1.05; letter-spacing: .08em; }
+  .brand small { font-size: clamp(7px, 3.53vw - 4.4px, 9.5px); line-height: 1.2; letter-spacing: .2em; }
 }
 
 /* Holds a section's animations at their first frame until useInView() sees it on screen */

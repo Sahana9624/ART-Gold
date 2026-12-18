@@ -14,8 +14,12 @@
   box-shadow: var(--off);
   transition: box-shadow .6s cubic-bezier(.4, 0, .2, 1);
 }
-.head, .branch:hover, .branch:focus-within { box-shadow: var(--on); }
-.grid:has(.branch:not(.head):is(:hover, :focus-within)) .head:not(:focus-within) { box-shadow: var(--off); }
+.head, .branch:focus-within { box-shadow: var(--on); }
+.grid:has(.branch:not(.head):focus-within) .head:not(:focus-within) { box-shadow: var(--off); }
+@media (min-width: 768px) {
+  .branch:hover { box-shadow: var(--on); }
+  .grid:has(.branch:not(.head):hover) .head:not(:focus-within) { box-shadow: var(--off); }
+}
 .badge { padding: 4px 22px; border-radius: 999px; background: var(--gold-500); color: #fff; font: 800 10px/16px var(--sans); letter-spacing: .8px; text-transform: uppercase; }
 .branch h3 { font: 600 32px/36px var(--serif); }
 .line { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 15px; line-height: 24px; color: var(--ink-2); }
@@ -48,11 +52,10 @@
 
 @media (max-width: 767px) {
   .stores { padding: 56px var(--side); }
-  .stores :global(.section-head) h2 { font-weight: 700; }
   .grid { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 32px; }
   .branch { min-height: 0; padding: 24px 20px; }
   .badge { padding: 4px 20px; }
-  .branch h3 { font-size: 18px; line-height: 1.3; }
+  .branch h3 { font-size: 28px; line-height: 32px; }
   .line { gap: 8px; }
 }
 

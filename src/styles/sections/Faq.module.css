@@ -19,7 +19,8 @@
 }
 
 @media (max-width: 767px) {
-  /* -27px cancels the page gap: the design joins Stores and FAQ */
-  .faq { grid-template-columns: 1fr; gap: 24px; margin-top: -27px; padding: 56px var(--side); background: linear-gradient(#faf8f3, #fff); }
-  .faq h2 { font: 600 36px/1.2 var(--sans); letter-spacing: -.18px; }
+  .faq { grid-template-columns: 1fr; gap: 24px; padding: 56px var(--side) 0; }
+  .faq h2 { margin: 12px 0 14px; font-size: 34px; line-height: 1.2; }
+  .item button { padding: 16px; font-size: 16px; }
+  .item > p { padding: 0 16px 16px; }
 }

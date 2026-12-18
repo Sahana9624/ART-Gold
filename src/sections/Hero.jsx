@@ -1,7 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Button, Icon, Scale } from '../components/ui.jsx';
-import CallbackForm from '../components/CallbackForm.jsx';
 import CallbackModal from '../components/CallbackModal.jsx';
 import { useRequestVisit } from '../App.jsx';
 import { useIsMobile } from '../hooks.js';
@@ -52,25 +50,6 @@ export function GoldBand({ items = TRUST, className = '' }) {
   );
 }
 
-function MobileHero({ requestVisit, requestCallback }) {
-  return (
-    <section className={styles.mobile}>
-      <p className="eyebrow">ART Gold &amp; Jewellery</p>
-      <h1><T>Sell Your Gold. We Come to Your Doorstep.</T></h1>
-      <p className={styles.mobileText}><T>Turn your old gold into value without leaving home. Request a doorstep visit and let our team guide you through a clear, convenient gold-selling process.</T></p>
-      <Button icon="home-gold" className="btn-block" onClick={requestVisit}><T>Request a Home Visit</T></Button>
-      <Button variant="ghost" className="btn-block" onClick={requestCallback}><T>Estimate Gold Value</T></Button>
-      <Link className={styles.mobileLink} to="/#how"><T>Explore How It Works</T> <Icon name="arrow-gold" size={18} /></Link>
-      <ul className={styles.trust}>
-        <li><Icon name="m-home" size={18} /><T>Doorstep Convenience</T></li>
-        <li><Icon name="m-scan" size={18} /><T>Gold Assessment</T></li>
-        <li><Icon name="m-check" size={18} /><T>Transparent Process</T></li>
-      </ul>
-      <CallbackForm className={styles.callback} />
-    </section>
-  );
-}
-
 /* Inline rather than an <img> so the line can draw itself; same path and gradient as the design. */
 function Arc() {
   return (
@@ -84,51 +63,88 @@ function Arc() {
   );
 }
 
-function DesktopHero({ requestVisit, requestCallback }) {
+/* The three gradient cards. Desktop places them on the design canvas; phones size and place them from the screen width
+   (see the phone rules in Hero.module.css), so they stay readable and keep clear of each other and the advisor's face. */
+function Chips({ onCanvas }) {
+  return CHIPS.map(([icon, label, left, top, className]) => (
+    <div key={label} className={`${styles.chip} ${className}`} style={onCanvas ? { left, top } : undefined}>
+      <span className="tile tile-white">
+        <Icon name={icon} size={26} />
+      </span>
+      <T>{label}</T>
+    </div>
+  ));
+}
+
+/* Everything drawn on the 1440x820 design canvas except the text. On desktop the text sits in the same canvas (passed as children,
+   so it keeps its place in the stacking order); on phones it comes first in the normal flow and this art follows below it. */
+function Art({ children, person = true, chips = true }) {
   const t = useT();
   return (
-    <section>
-      <div className={styles.hero}>
-        <Scale width={1440} height={820} trim={heroTrim}>
-          <div className={styles.emblem}>
-            <span className={styles.ring} />
-            <span className={styles.core} />
-          </div>
-          <div className={styles.copy}>
-            <p className="eyebrow"><T>Gold for cash</T></p>
-            <h1><T>{'Sell Your Gold. We Come to Your '}</T><em><T>Doorstep.</T></em></h1>
-            <p><T>Turn your old gold into value without leaving home. Request a doorstep visit and let our team guide you through a clear, convenient gold-selling process.</T></p>
-            <div className={styles.actions}>
-              <Button icon="home-gold" onClick={requestVisit}><T>Request a Home Visit</T></Button>
-              <Button variant="ghost" onClick={requestCallback}><T>Estimate Gold Value</T></Button>
-            </div>
-          </div>
-          <Arc />
-          <img className={styles.ellipse} src={asset('hero-ellipse.svg')} alt="" />
-          <img className={styles.person} src={asset('hero-person.webp')} alt={t('ART Gold advisor')} />
-          {CHIPS.map(([icon, label, left, top, className]) => (
-            <div key={label} className={`${styles.chip} ${className}`} style={{ left, top }}>
-              <span className="tile tile-white">
-                <Icon name={icon} size={26} />
-              </span>
-              <T>{label}</T>
-            </div>
-          ))}
-        </Scale>
+    <>
+      <div className={styles.emblem}>
+        <span className={styles.ring} />
+        <span className={styles.core} />
       </div>
-      <GoldBand />
-    </section>
+      {children}
+      <Arc />
+      <img className={styles.ellipse} src={asset('hero-ellipse.svg')} alt="" />
+      {person && <img className={styles.person} src={asset('hero-person.webp')} alt={t('ART Gold advisor')} />}
+      {chips && <Chips onCanvas />}
+    </>
   );
 }
 
-export default function Hero() {
-  const requestVisit = useRequestVisit();
-  const [callbackOpen, setCallbackOpen] = useState(false);
-  const Layout = useIsMobile() ? MobileHero : DesktopHero;
+function Copy({ requestVisit, requestCallback }) {
   return (
-    <>
-      <Layout requestVisit={requestVisit} requestCallback={() => setCallbackOpen(true)} />
+    <div className={styles.copy}>
+      <p className="eyebrow"><T>Gold for cash</T></p>
+      <h1><T>{'Sell Your Gold. We Come to Your '}</T><em><T>Doorstep.</T></em></h1>
+      <p><T>Turn your old gold into value without leaving home. Request a doorstep visit and let our team guide you through a clear, convenient gold-selling process.</T></p>
+      <div className={styles.actions}>
+        <Button icon="home-gold" onClick={requestVisit}><T>Request a Home Visit</T></Button>
+        <Button variant="ghost" onClick={requestCallback}><T>Estimate Gold Value</T></Button>
+      </div>
+    </div>
+  );
+}
+
+/* Phones keep the default background art behind a two-column row: advisor photo on the left, cards stacked on the right. */
+const PHONE_ART = { left: 685, top: 110, width: 680, height: 674 };
+
+export default function Hero() {
+  const t = useT();
+  const isMobile = useIsMobile();
+  const [callbackOpen, setCallbackOpen] = useState(false);
+  const copy = <Copy requestVisit={useRequestVisit()} requestCallback={() => setCallbackOpen(true)} />;
+  return (
+    <section>
+      {isMobile ? (
+        <div className={styles.hero}>
+          {copy}
+          <div className={styles.art}>
+            <div className={styles.bg} aria-hidden="true">
+              <Scale width={PHONE_ART.width} height={PHONE_ART.height}>
+                <div className={styles.canvas} style={{ left: -PHONE_ART.left, top: -PHONE_ART.top }}>
+                  <Art person={false} chips={false} />
+                </div>
+              </Scale>
+            </div>
+            <img className={styles.person} src={asset('hero-person.webp')} alt={t('ART Gold advisor')} />
+            <div className={styles.chips}>
+              <Chips />
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className={styles.hero}>
+          <Scale width={1440} height={820} trim={heroTrim}>
+            <Art>{copy}</Art>
+          </Scale>
+        </div>
+      )}
+      <GoldBand />
       {callbackOpen && <CallbackModal onClose={() => setCallbackOpen(false)} />}
-    </>
+    </section>
   );
 }

@@ -4,8 +4,10 @@
 .content { position: relative; }
 .close { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; transition: background .3s linear; }
 .close img { transition: rotate .3s linear; }
-.close:hover { background: #f9f9f9; }
-.close:hover img { rotate: 90deg; }
+@media (min-width: 768px) {
+  .close:hover { background: #f9f9f9; }
+  .close:hover img { rotate: 90deg; }
+}
 /* The design slides popups in from below the screen */
 /* Closing: back down the way it came while the page brightens again */
 .closing { animation: slide-down .32s cubic-bezier(.5, 0, .75, .4) forwards; }

@@ -40,28 +40,53 @@ const Arc = () => (
   </svg>
 );
 
-/* "orbit" is the Home layout; "features" is the About and mobile layout. */
+/* Phones show the part of the Home canvas around the advisor and the arc: x 370-1070, y 319-772. */
+const PHONE_ART = { left: 370, top: 319, width: 700, height: 453 };
+
+/* "orbit" is the Home layout; "features" is the About layout. */
 export default function AppPreview({ variant = 'orbit' }) {
   const isMobile = useIsMobile();
   const [stageRef, inView] = useInView();
 
-  if (variant === 'orbit' && !isMobile) {
+  if (variant === 'orbit') {
+    const art = (
+      <>
+        <img className={styles.glow} src={asset('glow.svg')} alt="" />
+        <Arc />
+      </>
+    );
+    const chip = (label, order, style) => (
+      <span key={label + order} className={styles.chip} style={{ ...style, '--order': order }}>
+        <Icon name="check" size={16} />
+        <T>{label}</T>
+      </span>
+    );
     return (
       <section ref={stageRef} className={`${styles.app} ${styles.orbit} ${inView ? '' : 'await-view'}`}>
-        <Scale width={1440} height={772}>
-          <img className={styles.glow} src={asset('glow.svg')} alt="" />
-          <Arc />
-          <div className={styles.orbitIntro}>
-            <Intro />
-          </div>
-          <Person />
-          {CHIPS.map(([label, left, top], order) => (
-            <span key={left} className={styles.chip} style={{ left, top, '--order': order }}>
-              <Icon name="check" size={16} />
-              <T>{label}</T>
-            </span>
-          ))}
-        </Scale>
+        {isMobile ? (
+          /* Phones: the text, then the labels (each once) as a row that wraps, then the advisor inside the arc */
+          <>
+            <div className={styles.orbitIntro}>
+              <Intro />
+            </div>
+            <div className={styles.chips}>{[...new Set(CHIPS.map(([label]) => label))].map((label, order) => chip(label, order))}</div>
+            <Scale width={PHONE_ART.width} height={PHONE_ART.height} className={styles.art}>
+              <div className={styles.canvas} style={{ left: -PHONE_ART.left, top: -PHONE_ART.top }}>
+                {art}
+                <Person />
+              </div>
+            </Scale>
+          </>
+        ) : (
+          <Scale width={1440} height={772}>
+            {art}
+            <div className={styles.orbitIntro}>
+              <Intro />
+            </div>
+            <Person />
+            {CHIPS.map(([label, left, top], order) => chip(label, order, { left, top }))}
+          </Scale>
+        )}
       </section>
     );
   }

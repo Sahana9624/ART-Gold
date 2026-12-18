@@ -7,7 +7,6 @@ import VisitModal from './components/VisitModal.jsx';
 import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
 import Contact from './pages/Contact.jsx';
-import HomeVisit from './pages/HomeVisit.jsx';
 
 const VisitContext = createContext(() => {});
 export const useRequestVisit = () => useContext(VisitContext);
@@ -16,7 +15,7 @@ export default function App() {
   const { pathname, hash } = useLocation();
   const [modalOpen, setModalOpen] = useState(false);
 
-  // Same popup on every screen size. The mobile design's full page stays available at /home-visit through its links.
+  // The home visit popup, opened from buttons on every page
   const requestVisit = useCallback(() => setModalOpen(true), []);
 
   useEffect(() => {
@@ -32,7 +31,6 @@ export default function App() {
         <Routes>
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/home-visit" element={<HomeVisit />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>

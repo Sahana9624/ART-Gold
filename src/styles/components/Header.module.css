@@ -13,31 +13,25 @@
   .nav { display: none; }
 }
 
+/* Phones: the desktop header with a smaller logo; the links, language switch and Contact Us move into a menu */
 @media (max-width: 767px) {
-  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px var(--side); background: #050a17; border-bottom: 1px solid var(--gold); color: var(--ivory); font-size: 14px; line-height: 22px; }
-  .topbar a:first-child { display: flex; align-items: center; gap: 10px; color: var(--gold); font-weight: 600; }
-  .mobile { display: flex; align-items: center; gap: 8px; padding: 12px var(--side); background: var(--navy); border-color: rgb(216 189 120 / 22%); color: var(--ivory); }
-  .mobile :global(.brand) { margin-right: auto; gap: 12px; }
-  .mobile :global(.brand) strong { font-size: 21px; color: var(--gold); letter-spacing: 1.68px; }
-  .mobile .lang { border-color: rgb(216 189 120 / 22%); }
-  .menuButton { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--gold); border-radius: 12px; }
+  .inner { min-height: 72px; padding: 10px var(--side); }
+  .menuButton { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border: 1px solid var(--gold); border-radius: 12px; }
+  /* three navy lines */
+  .menuButton span, .menuButton span::before, .menuButton span::after { display: block; width: 20px; height: 2px; border-radius: 2px; background: var(--navy); }
+  .menuButton span { position: relative; }
+  .menuButton span::before, .menuButton span::after { content: ''; position: absolute; left: 0; }
+  .menuButton span::before { top: -6px; }
+  .menuButton span::after { top: 6px; }
   /* Menu: same dimmed, locked background as the popups */
   .shade { position: absolute; top: 100%; left: 0; right: 0; height: 100vh; background: rgb(10 20 40 / 65%); animation: shade-in .3s ease-out; }
   .shade.closing { animation: shade-out .32s ease-in-out forwards; }
+  .drawer { position: absolute; top: 100%; left: 0; right: 0; display: flex; flex-direction: column; gap: 20px; max-height: calc(100dvh - 72px); overflow-y: auto; padding: 4px var(--side) 24px; background: #fff; border-bottom: 1px solid var(--gold); animation: drawer-in .3s ease-out; }
   .drawer.closing { animation: drawer-out .32s ease-in-out forwards; }
-  .drawer { animation: drawer-in .3s ease-out; max-height: calc(100dvh - 114px); overflow-y: auto; position: absolute; top: 100%; left: 0; right: 0; display: flex; flex-direction: column; gap: 4px; padding: 12px var(--side) 20px; background: var(--navy); border-bottom: 1px solid var(--gold); }
-  .drawer a:not(:global(.btn)) { padding: 12px 0; font-weight: 600; border-bottom: 1px solid rgb(216 189 120 / 18%); }
-  .drawer a:global(.active) { color: var(--gold); }
-  .drawer :global(.btn) { margin-top: 12px; }
-}
-
-/* Small phones: shrink the logo and language switch so the row still fits inside the margins */
-@media (max-width: 385px) {
-  .mobile { gap: 6px; }
-  .mobile :global(.brand) { gap: 8px; }
-  .mobile :global(.brand) img { width: 36px; height: 36px; }
-  .mobile :global(.brand) strong { font-size: clamp(14px, 4.7vw, 18px); letter-spacing: .06em; }
-  .mobile .lang button { padding: 6px 8px; }
+  .drawer .nav { flex-direction: column; gap: 0; }
+  .drawer .nav a { padding: 14px 0 12px; border-bottom: 1px solid var(--line); font-size: 18px; }
+  .drawer .nav a:global(.active) { border-color: var(--gold); }
+  .drawer .actions { flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 }
 
 @keyframes shade-in { from { opacity: 0; } }
@@ -47,3 +41,6 @@
 
 /* Tamil only */
 html:lang(ta) .nav a { font: 600 15px/22px var(--sans); }
+@media (max-width: 767px) {
+  html:lang(ta) .drawer .nav a { font-size: 17px; }
+}

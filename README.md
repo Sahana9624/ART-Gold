@@ -1,12 +1,12 @@
 # ART Gold website
 
-React + Vite site built from the "ART Gold Website" Figma file (desktop and 390px mobile frames).
+React + Vite site built from the desktop frames of the "ART Gold Website" Figma file. Phones show the same content in the same order, rearranged to fit (the rules under `max-width: 767px`); the Figma mobile frames are not used.
 
     npm install
     npm run dev      # local development
     npm run build    # production build in dist/
 
-Routes: `/`, `/about`, `/contact`, `/home-visit` (the mobile page; desktop uses a dialog).
+Routes: `/`, `/about`, `/contact`. The home visit request is a popup on every page.
 
 To enable the gold estimator, set `VITE_GOLD_RATE_URL` in `.env` (see `src/rates.js`).
 

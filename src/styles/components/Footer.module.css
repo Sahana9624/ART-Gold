@@ -3,8 +3,6 @@
 .closing[data-page='/about'] { padding-top: 102px; }
 .closing[data-page='/contact'] { padding-top: 76px; }
 .cta { position: relative; z-index: 2; width: calc(100% - 2 * var(--side)); margin: 0 auto -31px; padding: 52px 24px; border-radius: 46px; text-align: center; overflow: hidden; background: linear-gradient(270deg, #f1dc9c, var(--gold-500)); }
-.cta::after { content: ''; position: absolute; inset: 0; background: url('/assets/lotus-pattern.svg') center top / 910px no-repeat; opacity: .5; pointer-events: none; }
-.cta > * { position: relative; z-index: 1; }
 .cta :global(.eyebrow) { color: #fff; font: 800 16px/20.8px var(--sans); letter-spacing: 2.24px; margin-bottom: 14px; }
 .cta h2 { font: 600 clamp(40px, 3.75vw, 54px)/1 var(--serif); }
 .closing[data-page='/about'] h2 { font: 700 40px/54px var(--serif); }
@@ -27,34 +25,29 @@
 .columns > div:first-child { width: 200px; }
 .footer :global(.eyebrow) { color: var(--gold); font-family: var(--sans); margin-bottom: 12px; }
 .footer li { display: flex; align-items: center; min-height: 40px; font-size: 15px; line-height: 24px; }
-.footer li a:hover { color: var(--gold); }
 .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 40px; padding-top: 22px; border-top: 1px solid rgb(250 248 243 / 12%); font-size: 13.5px; line-height: 21.6px; }
 .legal { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 
-@media (max-width: 767px) {
-  .closing, .closing[data-page] { padding-top: 40px; }
-  .closing[data-page='/'] { padding-top: 27px; }
-  .cta { margin-bottom: -54px; padding: 24px 20px; }
-  .cta h2, .closing[data-page] h2 { font: 700 36px/1.2 var(--sans); }
-  .ctaText { max-width: 310px; }
-  .ctaActions { flex-direction: column; align-items: stretch; gap: 16px; }
-  /* extra bottom space keeps the last links clear of the sticky bar */
-  .footer { padding: 110px var(--side) 204px; }
-  .footer :global(.brand), .about { justify-content: flex-start; align-items: flex-start; text-align: left; }
-  .footer :global(.brand) { align-items: center; }
-  .about { gap: 0; }
-  .about > p { max-width: 300px; margin: 16px 0 20px; }
-  .columns { flex-direction: column; justify-content: flex-start; gap: 24px; margin-top: 24px; }
-  .bottom { flex-direction: column; gap: 16px; }
-  .footer :global(.brand) { gap: 12px; } /* same as the header logo on phones */
-  /* same title size and spacing as the phone header; shrinks only where it would not fit on one line */
-  .footer :global(.brand) strong { font-size: min(21px, 5.9vw); letter-spacing: 1.68px; }
+.footer li button { text-align: left; }
+@media (min-width: 768px) {
+  .footer li a:hover, .footer li button:hover { color: var(--gold); }
 }
-/* Small phones: the header logo shrinks to 36px here, so the footer one does too */
-@media (max-width: 385px) {
-  .footer :global(.brand) { gap: 8px; }
-  .footer :global(.brand .emblem) { width: 36px !important; height: 36.5px !important; } /* overrides the size set on the element */
-  .legal { gap: 16px; }
+
+@media (max-width: 767px) {
+  .closing, .closing[data-page] { padding-top: 64px; }
+  .cta { padding: 40px 20px; border-radius: 32px; }
+  .cta h2, .closing[data-page] h2 { font: 700 34px/1.15 var(--serif); }
+  .ctaText { margin: 14px auto 24px; }
+  .ctaActions { flex-direction: column; align-items: stretch; gap: 12px; }
+  .ctaActions :global(.btn-navy) { min-width: 0; }
+  /* extra bottom space keeps the last lines clear of the sticky bar */
+  .footer { padding: 88px var(--side) 200px; }
+  .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; margin-top: 40px; }
+  .columns > div, .columns > div:first-child { width: auto; }
+  .columns > div:last-child { grid-column: 1 / -1; }
+  .footer li { min-height: 36px; }
+  .bottom { flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .legal { justify-content: center; gap: 6px 16px; }
 }
 
 /* Tamil only */

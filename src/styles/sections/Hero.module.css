@@ -47,31 +47,37 @@
   .copy { transform: scale(1.3); transform-origin: 0 0; }
 }
 
-/* Phone hero, from the 390px frame */
+/* Phones: the desktop text runs in the normal flow, then the default background art behind a two-column row:
+   the advisor photo on the left (anchored to the bottom) and the three gradient cards stacked one by one on the right. */
 @media (max-width: 767px) {
-  .mobile { padding: 56px var(--side); background: radial-gradient(320px at 80px 680px, rgb(216 189 120 / 8%), transparent) var(--navy); color: var(--ivory); }
-  .mobile :global(.eyebrow) { color: var(--gold); }
-  .mobile h1 { margin-top: 32px; font: 600 36px/1.2 var(--sans); }
-  .mobileText { max-width: 345px; margin: 22px 0 32px; font-size: 18px; line-height: 1.3; }
-  .mobile > :global(.btn + .btn) { margin-top: 16px; }
-  .mobileLink { display: flex; align-items: center; gap: 8px; width: fit-content; margin-top: 32px; color: var(--gold); font-weight: 700; font-size: 15px; line-height: 24px; text-decoration: underline; }
-  .trust { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; font-size: 14px; line-height: 22.4px; }
-  .trust li { display: flex; align-items: center; gap: 8px; }
-  .callback { --error: #ffb4ab; display: flex; flex-direction: column; gap: 24px; margin-top: 24px; padding: 24px 20px; border: 1.25px solid var(--gold); border-radius: 20px; background: linear-gradient(158deg, #1a294a, var(--navy) 77%); }
-  .callback h2 { font: 600 18px/1.3 var(--serif); }
-  .callback h2 + p { margin-top: -12px; font-size: 12.9px; line-height: 20.6px; }
-  .callback :global(.field) { gap: 6.6px; }
-  .callback :global(.field) label { font-size: 12.5px; line-height: 17px; }
-  .callback :global(.field-box) { border-width: 1.25px; border-radius: 10px; }
-  /* typed text stays 16px so iPhones do not zoom in; only the hint is smaller */
-  .callback :global(.field-box) input { padding: 10.5px 11.6px; }
-  .callback :global(.field-warning)::before { color: var(--navy); }
-  .callback ::placeholder { font-size: 13.3px; }
-  .callback :global(.field-helper) { font-size: 11.2px; line-height: 15px; color: var(--ivory); }
-  .callback :global(.btn) { gap: 8px; padding: 12.5px 23px; border-radius: 12px; background: linear-gradient(90deg, #ebcc80, #c79e4d 50%, #e5c270); font-size: 13.3px; }
-  .callback :global(.btn) img { width: 16.6px; height: 16.6px; }
-}
+  .hero { padding-top: 48px; border-radius: 0 0 40px 40px; }
+  .copy { position: static; width: auto; padding: 0 var(--side); }
+  .copy :global(.eyebrow) { margin-bottom: 16px; }
+  .copy h1 { font-size: 44px; line-height: 1; }
+  .copy > p:not(:global(.eyebrow)) { margin-top: 20px; font-size: 17px; line-height: 1.45; }
+  .actions { flex-direction: column; gap: 12px; margin-top: 28px; }
+  .art { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: clamp(8px, 2.5vw, 16px); margin-top: 12px; padding: clamp(16px, 4vw, 28px) var(--side) 0 0; }
+  .bg { position: absolute; inset: 0 0 auto; pointer-events: none; }
+  .bg :global(.scale) > div { overflow: hidden; }
+  .canvas { position: absolute; width: 1440px; height: 820px; }
+  .art .person { position: relative; z-index: 1; left: auto; top: auto; width: auto; height: clamp(240px, 66vw, 360px); max-width: none; justify-self: start; margin-left: -12%; transform-origin: bottom center; }
+  .chips { position: relative; z-index: 2; display: flex; flex-direction: column; gap: clamp(8px, 2.2vw, 12px); align-self: center; padding-bottom: clamp(48px, 10vw, 76px); }
+  .art .chip { position: relative; width: 100%; gap: clamp(6px, 1.6vw, 8px); padding: clamp(9px, 2.6vw, 15px) clamp(10px, 3vw, 18px); border-radius: clamp(14px, 3.6vw, 20px); font-size: clamp(12.5px, 3.3vw, 15.5px); line-height: 1.25; }
+  .art .chip :global(.tile) { width: clamp(28px, 7.6vw, 38px); height: clamp(28px, 7.6vw, 38px); border-radius: clamp(8px, 2.2vw, 12px); }
+  .art .chip :global(.tile) img { width: clamp(18px, 4.8vw, 24px); height: clamp(18px, 4.8vw, 24px); }
+  .art .chipB { --in: .5s; --pulse: 2.4s; }
+  .art .chipA { --in: .85s; --pulse: 3s; }
+  .art .chipC { --in: 1.2s; --pulse: 3.6s; }
 
+  .band { grid-template-columns: minmax(0, 1fr); justify-items: stretch; padding: 4px 24px; border-radius: 32px; }
+  .band > div { width: auto; padding: 20px 0; }
+  .band > div + div { border-top: 1px solid rgb(250 248 243 / 28%); }
+  .band h3 { font-size: 22px; line-height: 27px; }
+}
 /* Tamil only */
 html:lang(ta) .copy h1 { font-size: 54px; line-height: 56px; }
 html:lang(ta) .band h3 { font-size: 21px; }
+@media (max-width: 767px) {
+  html:lang(ta) .copy h1 { font-size: 34px; line-height: 1.3; }
+  html:lang(ta) .band h3 { font-size: 19px; }
+}

@@ -2,19 +2,17 @@ import { useEffect, useState } from 'react';
 import { Button, Icon, SectionHead } from '../components/ui.jsx';
 import Field, { weightProps } from '../components/Field.jsx';
 import { useRequestVisit } from '../App.jsx';
-import { useIsMobile } from '../hooks.js';
 import { fetchRate } from '../rates.js';
 import { asset } from '../data.js';
 import { T, useT } from '../i18n/index.jsx';
 import styles from '../styles/sections/Estimator.module.css';
 
-const PURITIES = { '24K': 24, '22K': 22, '21K': 21, '18K': 18, '14K': 14, 'Not Sure': null };
+const PURITIES = { '24K': 24, '22K': 22, '18K': 18, '14K': 14, 'Not Sure': null };
 const rupees = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
 
 export default function Estimator() {
   const t = useT();
   const requestVisit = useRequestVisit();
-  const isMobile = useIsMobile();
   const [weight, setWeight] = useState('');
   const [purity, setPurity] = useState('22K');
   const [rate, setRate] = useState(null);
@@ -29,7 +27,6 @@ export default function Estimator() {
   const karat = PURITIES[purity];
   const perGram = rate && karat ? (rate.rate24k * karat) / 24 : null;
   const value = perGram && Number(weight) > 0 ? perGram * Number(weight) : null;
-  const choices = Object.keys(PURITIES).filter((item) => isMobile || item !== '21K');
 
   const reference = [
     ['Rate per gram', perGram ? `₹ ${rupees.format(perGram)}` : 'From the rate API'],
@@ -54,7 +51,7 @@ export default function Estimator() {
           <fieldset>
             <legend><T>Purity</T></legend>
             <div className="chips">
-              {choices.map((item) => (
+              {Object.keys(PURITIES).map((item) => (
                 <button key={item} type="button" className="chip" aria-pressed={purity === item} onClick={() => setPurity(item)}>
                   <T>{item}</T>
                 </button>

@@ -3,7 +3,7 @@ import { Icon } from './ui.jsx';
 import { T } from '../i18n/index.jsx';
 import { whatsappUrl } from '../data.js';
 
-/* "Sell your gold today" form: inline in the phone hero, in a popup on desktop. Each caller styles it. */
+/* "Sell your gold today" form, shown in the popup from the hero's Estimate Gold Value button */
 export default function CallbackForm({ className }) {
   return (
     <form className={className} onSubmit={(event) => submitToWhatsApp(event, whatsappUrl, 'Call back request')}>

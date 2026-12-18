@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Button, Emblem, Icon } from './ui.jsx';
+import { Emblem, Icon } from './ui.jsx';
 import { useExit, useIsMobile, useScrollLock } from '../hooks.js';
-import { asset, PHONE, PHONE_HREF } from '../data.js';
+import { PHONE_LOGO } from '../data.js';
 import { T, useLanguage, useT } from '../i18n/index.jsx';
 import styles from '../styles/components/Header.module.css';
 
@@ -35,7 +35,7 @@ export default function Header() {
   useScrollLock(open);
 
   useEffect(() => setOpen(false), [isMobile]);
-  useEffect(() => { if (open) closeMenu(); }, [pathname]); // after following a link or pressing Back
+  useEffect(() => { if (open && !closing) closeMenu(); }, [pathname]); // after pressing Back; a tapped link has already closed it
 
   // While the menu is open: a tap anywhere outside it or Esc closes it, and the page behind cannot be reached.
   useEffect(() => {
@@ -53,68 +53,55 @@ export default function Header() {
     };
   }, [open, closeMenu]);
 
-  if (!isMobile) {
-    return (
-      <header className={styles.header}>
-        <div className={styles.inner}>
-          <Link to="/" className="brand">
-            <Emblem />
-            <span>
-              <strong>ART GOLD EXCHANGE</strong>
-              <small>GOLD FOR CASH</small>
-            </span>
-          </Link>
-          <nav className={styles.nav}>
-            {LINKS.map(([to, label]) => (
-              <NavLink key={to} to={to} end>
-                <T>{label}</T>
-              </NavLink>
-            ))}
-          </nav>
-          <div className={styles.actions}>
-            <LanguageSwitch />
-            <Link to="/contact" className="btn btn-gold btn-sm">
-              <Icon name="home-gold" />
-              <span><T>Contact Us</T></span>
-            </Link>
-          </div>
-        </div>
-      </header>
-    );
-  }
+  const contact = (
+    <Link to="/contact" className="btn btn-gold btn-sm">
+      <Icon name="home-gold" />
+      <span><T>Contact Us</T></span>
+    </Link>
+  );
+  const nav = LINKS.map(([to, label]) => (
+    <NavLink key={to} to={to} end>
+      <T>{label}</T>
+    </NavLink>
+  ));
 
   return (
-    <>
-      <div className={styles.topbar}>
-        <Link to="/#estimator">
-          <img src={asset('dot.svg')} width="8" height="8" alt="" />
-          <T>Estimate your gold</T>
-        </Link>
-        <a href={PHONE_HREF}>{PHONE}</a>
-      </div>
-      <header ref={header} className={`${styles.header} ${styles.mobile}`}>
+    <header ref={header} className={styles.header}>
+      <div className={styles.inner}>
         <Link to="/" className="brand">
-          <img src={asset('logo-emblem.svg')} width="40" height="40" alt="" />
-          <strong>ART GOLD</strong>
+          <Emblem size={isMobile ? PHONE_LOGO : 72} />
+          <span>
+            <strong>ART GOLD EXCHANGE</strong>
+            <small>GOLD FOR CASH</small>
+          </span>
         </Link>
-        <LanguageSwitch />
-        <button type="button" className={styles.menuButton} data-menu aria-label={t('Menu')} aria-expanded={open} onClick={() => (open ? closeMenu() : setOpen(true))}>
-          <Icon name="menu" size={24} />
-        </button>
-        {open && (
+        {isMobile ? (
+          <button type="button" className={styles.menuButton} data-menu aria-label={t('Menu')} aria-expanded={open} onClick={() => (open ? closeMenu() : setOpen(true))}>
+            <span />
+          </button>
+        ) : (
           <>
-            <div className={`${styles.shade} ${closing ? styles.closing : ''}`} />
-            <nav data-menu className={`${styles.drawer} ${closing ? styles.closing : ''}`}>
-              {[...LINKS, ['/contact', 'Contact Us']].map(([to, label]) => (
-                <NavLink key={to} to={to} end onClick={closeMenu}>
-                  <T>{label}</T>
-                </NavLink>
-              ))}
-              <Button href={PHONE_HREF} className="btn-block"><T phone={PHONE}>{'Call {phone}'}</T></Button>
-            </nav>
+            <nav className={styles.nav}>{nav}</nav>
+            <div className={styles.actions}>
+              <LanguageSwitch />
+              {contact}
+            </div>
           </>
         )}
-      </header>
-    </>
+      </div>
+      {/* Phones: the same links, language switch and button as the desktop header, in a menu that drops down */}
+      {isMobile && open && (
+        <>
+          <div className={`${styles.shade} ${closing ? styles.closing : ''}`} />
+          <div data-menu className={`${styles.drawer} ${closing ? styles.closing : ''}`} onClick={(event) => event.target.closest('a') && closeMenu()}>
+            <nav className={styles.nav}>{nav}</nav>
+            <div className={styles.actions}>
+              <LanguageSwitch />
+              {contact}
+            </div>
+          </div>
+        </>
+      )}
+    </header>
   );
 }

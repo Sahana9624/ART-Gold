@@ -28,12 +28,10 @@
 }
 
 @media (max-width: 767px) {
-  .bring { gap: 24px; padding: 38px var(--side); }
-  .bring :global(.section-head) { align-items: flex-start; text-align: left; }
-  .bring :global(.section-head) h2 { font-weight: 700; letter-spacing: 0; color: var(--ink); }
-  .list { display: flex; flex-direction: column; gap: 16px; }
-  .list li { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px; }
-  .list :global(.tile) { width: 38.6px; height: 38.6px; }
-  .list h3 { font-size: 16px; line-height: 24px; }
-  .list p { font-size: 14.5px; line-height: 22px; color: var(--muted); }
+  .bring { gap: 32px; padding: 48px var(--side) 56px; }
+  .stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; }
+  .stack .circle { position: relative; left: auto; top: auto; order: -1; grid-column: 1 / -1; justify-self: center; width: min(300px, 80%); height: auto; margin-bottom: 12px; }
+  .stack .ellipse { left: 7.27%; top: 14.55%; width: 85.45%; }
+  .stack .person { width: 100%; }
+  .stack .card { position: relative; width: auto; height: auto; min-height: 96px; }
 }

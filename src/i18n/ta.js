@@ -10,22 +10,14 @@ export default {
   'Home': 'முகப்பு',
   'About Us': 'எங்களைப் பற்றி',
   'Contact Us': 'தொடர்பு கொள்ள',
-  'Estimate your gold': 'தங்கத்தை மதிப்பிடுங்கள்',
-  'Call {phone}': 'அழைக்க: {phone}',
   'Language': 'மொழி',
   'Menu': 'மெனு',
   'Close': 'மூடு',
 
   // ── Buttons used in many places ──
   'Request a Home Visit': 'வீட்டு வருகை கோருங்கள்',
-  'Request Your Home Visit': 'வீட்டு வருகை கோருங்கள்',
-  'Request Home Visit': 'வீட்டு வருகை கோர',
-  'Request Visit': 'வருகை கோர',
   'Request a Call Back': 'திரும்ப அழைக்கக் கோருங்கள்',
   'Estimate Gold Value': 'தங்க மதிப்பை அறிய',
-  'Calculate Value': 'மதிப்பைக் கணக்கிட',
-  'Estimate Value': 'மதிப்பிட',
-  'Find Store': 'கிளையைக் காண',
   'Continue on WhatsApp': 'வாட்ஸ்அப்பில் தொடரவும்',
   'WhatsApp': 'வாட்ஸ்அப்',
   'Directions': 'வழி காண்க',
@@ -34,7 +26,6 @@ export default {
   'Gold for cash': 'தங்கத்திற்குப் பணம்',
   'Sell Your Gold. We Come to Your ': 'தங்கத்தை விற்க, உங்கள் ',
   'Doorstep.': 'வீட்டிற்கே வருகிறோம்.',
-  'Sell Your Gold. We Come to Your Doorstep.': 'தங்கத்தை விற்க, உங்கள் வீட்டிற்கே வருகிறோம்.',
   'Turn your old gold into value without leaving home. Request a doorstep visit and let our team guide you through a clear, convenient gold-selling process.':
     'வீட்டிலிருந்தபடியே பழைய தங்கத்தைப் பணமாக்குங்கள். வீட்டு வருகை கோருங்கள்; விற்பனை முழுவதும் எங்கள் குழு தெளிவாக வழிகாட்டும்.',
   'Gold Valuation': 'தங்க மதிப்பீடு',
@@ -42,10 +33,6 @@ export default {
   'Sell Old Gold': 'பழைய தங்கம் விற்க',
   'Doorstep Pickup': 'வீட்டிலேயே பெறுதல்',
   'Value for Gold': 'நியாயமான மதிப்பு',
-  'Explore How It Works': 'செயல்முறையை அறிய',
-  'Doorstep Convenience': 'வீட்டிலேயே வசதி',
-  'Gold Assessment': 'தங்கப் பரிசோதனை',
-  'Transparent Process': 'வெளிப்படையான முறை',
   'Honest Scale': 'நேர்மையான எடை',
   'Your gold is weighed right in front of you, so you can see the exact weight before any price is discussed.':
     'உங்கள் கண் முன்னே தங்கம் எடை போடப்படும்; விலை பேசும் முன் சரியான எடையைப் பார்க்கலாம்.',
@@ -88,23 +75,6 @@ export default {
   'Weight must be more than 0': 'எடை 0-க்கு மேல் இருக்க வேண்டும்',
   'Use up to 5 digits and 2 decimals, e.g. 10.5': '5 இலக்கங்கள், 2 தசமங்கள் வரை; எ.கா. 10.5',
   'Tick this box to continue': 'தொடர இந்தப் பெட்டியில் குறியிடவும்',
-
-  // ── Quick card (phones) ──
-  'Tell us where to reach you and our team will help you with the next steps.':
-    'உங்களைத் தொடர்பு கொள்ளும் விவரம் தாருங்கள்; அடுத்த படிகளில் எங்கள் குழு உதவும்.',
-  'Check Gold Value': 'தங்க மதிப்பை அறிய',
-  'Get an indicative value for your gold using our online estimator.': 'எங்கள் ஆன்லைன் கணிப்பான் மூலம் தோராயமான மதிப்பை அறியுங்கள்.',
-  'Find Nearby Store': 'அருகிலுள்ள கிளை',
-  'Explore ART Gold branches and contact the location convenient for you.':
-    'ART Gold கிளைகளைப் பார்த்து, உங்களுக்கு வசதியான கிளையைத் தொடர்பு கொள்ளுங்கள்.',
-
-  // ── Services (phones) ──
-  'Services': 'சேவைகள்',
-  'Gold Selling Solutions, Built Around You.': 'உங்களுக்கேற்ற தங்க விற்பனைச் சேவைகள்.',
-  'Sell at our branch or from your doorstep, with fair prices and instant payment.':
-    'கிளையிலோ வீட்டிலிருந்தோ விற்கலாம்; நியாயமான விலை, உடனடிப் பணம்.',
-  'Visit Our Stores': 'எங்கள் கிளைக்கு வாருங்கள்',
-  'Shortcuts': 'குறுக்குவழிகள்',
 
   // ── Estimator ──
   'Gold rate estimator': 'தங்க விலை கணிப்பான்',
@@ -149,8 +119,6 @@ export default {
   'Confirm and Assess': 'உறுதி & ஆய்வு',
   'ART Gold confirms the visit details through WhatsApp. During the visit, the gold is inspected and assessed.':
     'வருகை விவரம் வாட்ஸ்அப்பில் உறுதியாகும். வருகையின்போது தங்கம் ஆய்வு செய்யப்படும்.',
-  'ART Gold confirms the visit details through WhatsApp. During the arranged visit, the gold is inspected and assessed.':
-    'வருகை விவரம் வாட்ஸ்அப்பில் உறுதியாகும். வருகையின்போது தங்கம் ஆய்வு செய்யப்படும்.',
   'Review Your Offer': 'விலையை ஆராயுங்கள்',
   'Review the valuation after verification and decide whether to proceed with the transaction.':
     'சரிபார்ப்புக்குப் பின் மதிப்பைப் பார்த்து, விற்பதா என நீங்களே முடிவு செய்யுங்கள்.',
@@ -180,16 +148,12 @@ export default {
   'Any condition': 'எந்த நிலையில் இருந்தாலும்',
   'Bank details': 'வங்கி விவரங்கள்',
   'Carry bank details if you prefer a bank transfer': 'வங்கிப் பரிமாற்றம் விரும்பினால் கொண்டு வரவும்',
-  'If you prefer a bank transfer': 'வங்கிப் பரிமாற்றம் விரும்பினால்',
   'Original bill (optional)': 'அசல் ரசீது (விருப்பம்)',
   'Original Purchase Bill of Gold or Silver, if you have it': 'தங்கம் அல்லது வெள்ளி வாங்கிய ரசீது இருந்தால்',
-  'If you have it': 'உங்களிடம் இருந்தால்',
   'Pledge receipt': 'அடகு ரசீது',
   'Bring only for releasing pledged gold': 'அடகுத் தங்கத்தை மீட்க மட்டும் தேவை',
-  'Only for releasing pledged gold': 'அடகுத் தங்கத்தை மீட்க மட்டும்',
   'Your phone': 'உங்கள் கைபேசி',
   'For OTP verifications and other payment alerts': 'OTP மற்றும் பணம் செலுத்தும் தகவல்களுக்கு',
-  'For OTP and payment alerts': 'OTP மற்றும் பணத் தகவல்களுக்கு',
 
   // ── App preview ──
   'Coming Soon · Not yet available': 'விரைவில் · இன்னும் கிடைக்கவில்லை',
@@ -205,34 +169,6 @@ export default {
   'Proposed features': 'திட்டமிட்ட வசதிகள்',
   'These are proposed features, not confirmed live functionality. Until the app launches, request your visit on this website or on WhatsApp.':
     'இவை திட்டமிடப்பட்ட வசதிகள்; இன்னும் செயல்பாட்டில் இல்லை. செயலி வெளியாகும் வரை, இந்த இணையதளத்திலோ வாட்ஸ்அப்பிலோ வருகை கோருங்கள்.',
-
-  // ── Purity guide ──
-  'Purity guide': 'தூய்மை வழிகாட்டி',
-  'Know your gold purity': 'தங்கத்தின் தூய்மையை அறியுங்கள்',
-  'Karat, purity and hallmark at a glance. Values shown are standard figures for pure gold content.':
-    'காரட், தூய்மை, ஹால்மார்க் ஒரே பார்வையில். இவை சுத்தத் தங்க அளவின் நிலையான மதிப்புகள்.',
-  'Karat': 'காரட்',
-  'Hallmark': 'ஹால்மார்க்',
-  'Pure gold per 10 g': '10 கிராமில் சுத்தத் தங்கம்',
-  '9.99 g': '9.99 கிராம்',
-  '9.16 g': '9.16 கிராம்',
-  '7.50 g': '7.50 கிராம்',
-  '5.85 g': '5.85 கிராம்',
-  'No hallmark or bill? We test and value it the same way.': 'ஹால்மார்க் அல்லது ரசீது இல்லையா? அதே முறையில் பரிசோதித்து மதிப்பிடுவோம்.',
-
-  // ── Pledged gold ──
-  'Pledged gold': 'அடகுத் தங்கம்',
-  'Need Help With Pledged Gold?': 'அடகுத் தங்கத்திற்கு உதவி வேண்டுமா?',
-  'Connect with ART Gold to learn about the available options and process for pledged gold.':
-    'அடகுத் தங்கத்திற்கான வழிகளையும் செயல்முறையையும் அறிய ART Gold-ஐத் தொடர்பு கொள்ளுங்கள்.',
-  'Eligibility, process, charges and policies are confirmed by the ART Gold team.':
-    'தகுதி, செயல்முறை, கட்டணம், விதிமுறைகளை ART Gold குழு உறுதி செய்யும்.',
-  'Talk to Our Team': 'எங்கள் குழுவுடன் பேசுங்கள்',
-  'WhatsApp Enquiry': 'வாட்ஸ்அப்பில் விசாரிக்க',
-  'Questions you can ask our team': 'எங்கள் குழுவிடம் கேட்கக்கூடியவை',
-  'Whether your pledged gold can be assisted': 'உங்கள் அடகுத் தங்கத்திற்கு உதவ முடியுமா',
-  'What details and documents are needed': 'என்னென்ன விவரங்கள், ஆவணங்கள் தேவை',
-  'Applicable charges, policies and timelines': 'பொருந்தும் கட்டணம், விதிமுறை, கால அளவு',
 
   // ── Stores ──
   'Our stores': 'எங்கள் கிளைகள்',
@@ -293,6 +229,7 @@ export default {
   'ART Gold & Jewellery offers a convenient way to explore gold selling and doorstep collection services.':
     'தங்க விற்பனை மற்றும் வீடு தேடி வரும் சேவைகளை எளிதாகப் பெற ART Gold & Jewellery உதவுகிறது.',
   'Quick Links': 'இணைப்புகள்',
+  'Services': 'சேவைகள்',
   'Gold Calculator': 'தங்கக் கணிப்பான்',
   'Contact': 'தொடர்பு',
   'Doorstep Gold Collection': 'வீடு தேடி தங்கச் சேவை',
@@ -305,13 +242,9 @@ export default {
   'Quick actions': 'விரைவுச் செயல்கள்',
   'Email': 'மின்னஞ்சல்',
 
-  // ── Home visit page and popup ──
-  'Home visit request': 'வீட்டு வருகைக் கோரிக்கை',
+  // ── Home visit popup ──
   'Share your details and continue on WhatsApp. Our team will confirm your request and explain the next steps.':
     'விவரங்களைத் தந்து வாட்ஸ்அப்பில் தொடருங்கள். எங்கள் குழு கோரிக்கையை உறுதி செய்து அடுத்த படிகளை விளக்கும்.',
-  'Your visit is confirmed only after the ART Gold team replies on WhatsApp.': 'ART Gold குழு வாட்ஸ்அப்பில் பதிலளித்த பின்னரே வருகை உறுதியாகும்.',
-  'You will not be asked for ID or documents on this website.': 'இந்த இணையதளத்தில் அடையாள அட்டையோ ஆவணங்களோ கேட்கப்படாது.',
-  'Visit details, timing and coverage are confirmed by the team.': 'வருகை விவரம், நேரம், பகுதி ஆகியவற்றை எங்கள் குழு உறுதி செய்யும்.',
   'Your details': 'உங்கள் விவரங்கள்',
   'Used to check the nearest ART Gold team.': 'அருகிலுள்ள ART Gold குழுவைக் கண்டறியப் பயன்படும்.',
   'PIN Code': 'அஞ்சல் குறியீடு',
@@ -324,11 +257,6 @@ export default {
   'Eleven years of weighing gold honestly': 'பதினொரு ஆண்டுகளாக நேர்மையான எடை',
   'ART Gold began in Trichy with one idea: selling gold should feel as safe as buying it. Today we serve customers from three branches in Tamil Nadu.':
     'தங்கம் வாங்குவதைப் போலவே விற்பதும் பாதுகாப்பாக இருக்க வேண்டும் என்ற எண்ணத்துடன் திருச்சியில் ART Gold தொடங்கியது. இன்று தமிழ்நாட்டில் மூன்று கிளைகளில் சேவை செய்கிறோம்.',
-  'Honest scale': 'நேர்மையான எடை',
-  'Your gold is weighed in front of you before any price is discussed.': 'விலை பேசும் முன் உங்கள் கண் முன்னே தங்கம் எடை போடப்படும்.',
-  'Clear rate': 'தெளிவான விலை',
-  'The rate, purity and any deductions are explained clearly upfront.': 'விலை, தூய்மை, கழிவுகள் அனைத்தும் முன்பே தெளிவாக விளக்கப்படும்.',
-  'No pressure to sell. Take your time and walk out any time.': 'விற்க வற்புறுத்தல் இல்லை. நிதானமாக யோசியுங்கள்; எப்போது வேண்டுமானாலும் செல்லலாம்.',
   'Our impact': 'எங்கள் சாதனை',
   'The Numbers Speak for Themselves': 'எண்களே சாட்சி',
   'A track record built on honesty, accuracy, and customer satisfaction.': 'நேர்மை, துல்லியம், வாடிக்கையாளர் திருப்தியால் உருவான நற்பெயர்.',

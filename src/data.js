@@ -6,6 +6,8 @@ export const HOURS = '10:00 AM – 8:30 PM';
 export const whatsappUrl = (message) =>
   `https://wa.me/919944854552${message ? `?text=${encodeURIComponent(message)}` : ''}`;
 
+export const PHONE_LOGO = 44; // logo size on phones, in the header and the footer
+
 export const asset = (name) => `/assets/${name}`;
 
 export const BRANCHES = [

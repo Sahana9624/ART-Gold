@@ -5,7 +5,7 @@ import { T } from '../i18n/index.jsx';
 import styles from '../styles/sections/Faq.module.css';
 
 export default function Faq() {
-  const [open, setOpen] = useState(1);
+  const [open, setOpen] = useState(null);
   return (
     <section className={styles.faq}>
       <header>

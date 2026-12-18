@@ -22,15 +22,12 @@
 }
 
 @media (max-width: 767px) {
-  .contact { display: flex; flex-direction: column; gap: 24px; padding: 56px var(--side); background: radial-gradient(ellipse at 50% 10%, #fff, #fff2da 50%, #fff8e3); }
-  .intro { padding: 0; text-align: center; }
-  .intro h1 { margin: 14px 0 16px; font: 700 36px/1.2 var(--sans); letter-spacing: -.18px; }
-  .intro > p:last-child { font: 400 17px/27.2px var(--sans); color: var(--muted); }
+  .contact { display: flex; flex-direction: column; gap: 32px; padding: 48px var(--side) 56px; }
+  .intro { padding: 0; }
+  .intro h1 { margin: 12px 0; font-size: 34px; line-height: 1.2; }
+  .intro > p:last-child { font-size: 17px; line-height: 1.5; }
   .form { padding: 24px 20px; }
-  .form h2 { font-size: 18px; line-height: 1.3; }
-  /* one line tall as in the design; grows while typing where the browser supports it */
-  .form textarea { height: 53px; min-height: 53px; }
-  @supports (field-sizing: content) { .form textarea { height: auto; field-sizing: content; } }
-  .list { margin: 38px 0 0; }
-  .list a { padding: 24px 20px; }
+  .form h2 { font-size: 24px; }
+  .list { margin: 0; }
+  .list a { padding: 20px; }
 }

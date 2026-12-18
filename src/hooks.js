@@ -28,21 +28,29 @@ export function useInView() {
 
 export const EXIT_MS = 320; // matches the closing animations in Dialog.module.css and Header.module.css
 
-/* Returns [closing, close]: close() turns `closing` on for the length of the closing animation, then calls onExited. */
+/* Returns [closing, close]: close() turns `closing` on for the length of the closing animation, then calls onExited.
+   Calling close() again while it is already closing does nothing. */
 export function useExit(onExited) {
   const [closing, setClosing] = useState(false);
+  const busy = useRef(false);
   const exited = useRef(onExited);
   useEffect(() => { exited.current = onExited; });
   useEffect(() => {
     if (!closing) return undefined;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const timer = setTimeout(() => {
+      busy.current = false;
       setClosing(false);
       exited.current();
     }, still ? 0 : EXIT_MS);
     return () => clearTimeout(timer);
   }, [closing]);
-  return [closing, useCallback(() => setClosing(true), [])];
+  const close = useCallback(() => {
+    if (busy.current) return;
+    busy.current = true;
+    setClosing(true);
+  }, []);
+  return [closing, close];
 }
 
 /* Stops the page scrolling while `active`. */

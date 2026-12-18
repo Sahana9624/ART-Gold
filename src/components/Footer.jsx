@@ -2,13 +2,13 @@ import { Link, useLocation } from 'react-router-dom';
 import { Button, Emblem, Icon } from './ui.jsx';
 import { useRequestVisit } from '../App.jsx';
 import { useIsMobile } from '../hooks.js';
-import { asset, EMAIL, HOURS, PHONE, PHONE_HREF, whatsappUrl } from '../data.js';
+import { EMAIL, HOURS, PHONE, PHONE_HREF, PHONE_LOGO, whatsappUrl } from '../data.js';
 import { T, useT } from '../i18n/index.jsx';
 import styles from '../styles/components/Footer.module.css';
 
 const COLUMNS = [
   ['Quick Links', [['Home', '/'], ['How It Works', '/#how'], ['Gold Calculator', '/#estimator'], ['Our Stores', '/#stores'], ['Contact', '/contact']]],
-  ['Services', [['Doorstep Gold Collection', '/home-visit'], ['Sell Old Gold', '/#how'], ['Gold Valuation', '/#estimator'], ['Pledged Gold Enquiry', '/contact']]],
+  ['Services', [['Doorstep Gold Collection', 'visit'], ['Sell Old Gold', '/#how'], ['Gold Valuation', '/#estimator'], ['Pledged Gold Enquiry', '/contact']]],
   ['Contact', [[PHONE, PHONE_HREF], [EMAIL, `mailto:${EMAIL}`], ['Trichy · Gingee · Kulithalai', '/#stores'], [HOURS]]],
 ];
 
@@ -33,7 +33,7 @@ export default function Footer() {
       <footer className={styles.footer}>
         <div className={styles.about}>
           <div className="brand">
-            <Emblem size={isMobile ? 40 : 72} /> {/* same sizes as the header logo */}
+            <Emblem size={isMobile ? PHONE_LOGO : 72} /> {/* same sizes as the header logo */}
             <span>
               <strong>ART GOLD EXCHANGE</strong>
               <small>GOLD FOR CASH</small>
@@ -53,7 +53,7 @@ export default function Footer() {
               <ul>
                 {links.map(([label, to]) => (
                   <li key={label}>
-                    {!to ? <span><T>{label}</T></span> : to.startsWith('/') ? <Link to={to}><T>{label}</T></Link> : <a href={to}><T>{label}</T></a>}
+                    {!to ? <span><T>{label}</T></span> : to === 'visit' ? <button type="button" onClick={requestVisit}><T>{label}</T></button> : to.startsWith('/') ? <Link to={to}><T>{label}</T></Link> : <a href={to}><T>{label}</T></a>}
                   </li>
                 ))}
               </ul>
